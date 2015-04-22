@@ -1,0 +1,52 @@
+###  Websocket API: control
+
+* Location `ws://localhost:8080/ws/control/[serial]`
+
+連線到指定序號的印表機，請將 `[serial]` 替換為印表機序號
+建立 WebSocket 連線後連線狀態會進入 Stage 1 狀態
+
+#### Stage 1
+
+在 Stage 1 為 fluxghost 正在嘗試與印表機建立連線此時會收到下列幾種文字訊息
+
+* `connecting` 表示正在嘗試與印表機連線，此訊息會以 0.3~3 秒 頻率發送
+* `timeout` 連線到印表機失敗 (印表機沒有回應)，fluxghost 送出此訊息後即中斷連線
+* `no_route` 連線到印表機失敗 (印表機存在但是網路組態不正確)，fluxghost 送出此訊息後即中斷連線
+* `connected` 已連線到印表機，進入 Stage 2 通訊規格
+
+#### Stage 2
+
+在 Stage 2 為命令介面，所有 front 端送出之請求皆有相對應之回應內容
+
+> Send: `ls` 列舉可執行的 gcode 檔案清單
+>
+> Recv:
+> ```js
+> // 傳回檔案清單 json array
+> ["file1.gcode", "file2.gcode"]
+> ```
+
+> Send: `select` 選擇執行列印的 gcode 檔案
+>
+> Recv: 成功時傳回 `ok`，錯誤時傳回 `error XXX`，其中 XXX 為不定長度之文字表示錯誤代碼，
+> 目前錯誤代碼未定僅顯示選擇檔案錯誤即可
+
+> Send: `upload [filesize]` 上傳 gcode 執行列印，filesize 為 gcode 內容檔案大小 (位元組)
+> 
+> Recv: 當錯誤時傳回 `error XXX`，其中 XXX 為不定長度之文字表示錯誤代碼，上傳請求被接受時傳回 `continue`
+>
+> 在收到 `continue` 後請使用 binary 方式傳送 g-code 內容，當傳送完成後 (依據 filesize) 會收到 `ok`，
+> 在上傳過程中如果發生錯誤會收到 `error XXX` 並且連線會被直接中斷
+
+> Send: `start` 開始執行 g-code 內容
+>
+> Recv:
+> * `go` 表示指令已被接受，進入 Stage 3 通訊規格
+> * `error NO_GCODE` 表示沒有使用 `select` 或 `upload` 選擇檔案或上傳 gcode
+
+#### Stage 3
+
+在 Stage 3 fluxghost 會持續傳送將印表機狀態
+
+* 在此狀態可以傳送 `pause`, `resume` 暫停或繼續列印
+* 傳送 `stop` 會終止列印程序並且回到 Stage 2
