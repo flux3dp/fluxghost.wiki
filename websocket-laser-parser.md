@@ -19,7 +19,7 @@ Step2:
 Step3: 使用 binary 將 bitmap 影像傳送到 fluxghost
 
 > 資料總 bytes 必定為 width pixel * height pixel，當傳送資料達到此長度後 fluxghost 即
-> 會停止接收資料並且解算 g-code 內容，此時 server 會傳回 `OK` 表示正在解算內容
+> 會停止接收資料並且解算 g-code 內容，此時 server 會傳回 `ok` 表示正在解算內容
 
 
 Step 4:
