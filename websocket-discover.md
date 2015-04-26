@@ -18,9 +18,4 @@ discover 連接上後後端會在區域網路中搜尋印表機裝置
     from_cloud: false,                   // 機器是否在雲端中找到
     from_usb: true                       // 機器是否在 usb 連線中找到
 }
-// 搜尋到印表機後預設傳回內容 格式2 (印表機離線):
-{
-    serial: "RLFPAPI7E8KXG64KG5NOWWY3T", // 序號
-    disappear: true                      // 此序號設備已經離線
-}
 ```
