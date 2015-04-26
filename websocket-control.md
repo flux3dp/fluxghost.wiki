@@ -65,9 +65,9 @@
 > 
 > 注意: 範例中列出之欄位在每次狀態更新時不一定會出現
 > 
-> * status: 機器狀態  ; `completed` 已完成
-> > `running` 列印中
-> > `pause` 暫停中
-> > `error_pause` 因為發生錯誤(使用者有能力修復的) 暫停列印
-> > `completed` 列印完成; 收到此訊息後連線階段會進入 Stage 2
-> > `aborted` 列印終止; 收到此訊息後連線階段會進入 Stage 2
+> * status: 機器狀態
+> > * `running` 列印中
+> > * `pause` 暫停中
+> > * `error_pause` 因為發生錯誤(使用者有能力修復的) 暫停列印
+> > * `completed` 列印完成; 收到此訊息後連線階段會進入 Stage 2
+> > * `aborted` 列印終止; 收到此訊息後連線階段會進入 Stage 2
