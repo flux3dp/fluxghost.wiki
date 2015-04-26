@@ -14,8 +14,9 @@ discover 連接上後後端會在區域網路中搜尋印表機裝置
     name: "FLUX 3D Printer 1",           // 印表機名稱
     model: "flux3dp:1",                  // 硬體型號 (此內容格式未定)
     password: false,                     // 設備是否有設定密碼
-    source: "lan"                        // 機器連線方式: 可能是 "usb", "lan", "cloud"，
-                                         // 在 "usb" 下只能設定機器不能做其他操作
+    from_lan: true,                      // 機器是否在 lan 中找到
+    from_cloud: false,                   // 機器是否在雲端中找到
+    from_usb: true                       // 機器是否在 usb 連線中找到
 }
 // 搜尋到印表機後預設傳回內容 格式2 (印表機離線):
 {
