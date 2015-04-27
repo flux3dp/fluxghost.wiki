@@ -26,7 +26,7 @@
 > ["file1.gcode", "file2.gcode"]
 > ```
 
-> Send: `select` 選擇執行列印的 gcode 檔案
+> Send: `select FILE_NAME` 選擇執行列印的 gcode 檔案
 >
 > Recv: 成功時傳回 `ok`，錯誤時傳回 `error XXX`，其中 XXX 為不定長度之文字表示錯誤代碼，
 > 目前錯誤代碼未定僅顯示選擇檔案錯誤即可
