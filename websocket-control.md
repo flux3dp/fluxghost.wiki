@@ -18,27 +18,38 @@
 
 在 Stage 2 為命令介面，所有 front 端送出之請求皆有相對應之回應內容
 
-> Send: `ls` 列舉可執行的 gcode 檔案清單
->
+##### 列舉機器上可用的檔案
+
+> Send: `ls`
+> 
 > Recv:
 > ```js
-> // 傳回檔案清單 json array
+> // 傳回檔案清單 (json array)
 > ["file1.gcode", "file2.gcode"]
 > ```
 
-> Send: `select FILE_NAME` 選擇執行列印的 gcode 檔案
->
-> Recv: 成功時傳回 `ok`，錯誤時傳回 `error XXX`，其中 XXX 為不定長度之文字表示錯誤代碼，
-> 目前錯誤代碼未定僅顯示選擇檔案錯誤即可
+##### 選擇機器上的檔案執行列印
 
-> Send: `upload [filesize]` 上傳 gcode 執行列印，filesize 為 gcode 內容檔案大小 (位元組)
+> Send: `select FILE_NAME`
+>
+> Recv:
+> * `ok` 成功
+> * `error XXX` 錯誤，其中 XXX 為不定長度之文字訊息格式為 [A-Z0-9_]+
+
+##### 上傳檔案執行列印
+
+> Send: `upload [filesize]` [filesize] 為 gcode 內容檔案大小 (位元組) 例如 `upload 2048` 
 > 
-> Recv: 當錯誤時傳回 `error XXX`，其中 XXX 為不定長度之文字表示錯誤代碼，上傳請求被接受時傳回 `continue`
+> Recv:
+> * `continue` 可開始上傳檔案
+> * `error XXX` 錯誤，其中 XXX 為不定長度之文字訊息格式為 [A-Z0-9_]+
 >
-> 在收到 `continue` 後請使用 binary 方式傳送 g-code 內容，當傳送完成後 (依據 filesize) 會收到 `ok`，
-> 在上傳過程中如果發生錯誤會收到 `error XXX` 並且連線會被直接中斷
+> 在收到 `continue` 後請使用 binary 上傳 gcode 內容，上傳完成後收到 `ok`。
+> 在上傳過程中如收到 `error XXX` 表示系統發生錯誤上傳被終止，其中 XXX 為不定長度之文字訊息格式為 [A-Z0-9_]+
 
-> Send: `start` 開始執行 g-code 內容
+##### 開始列印
+
+> Send: `start`
 >
 > Recv:
 > * `go` 表示指令已被接受，進入 Stage 3 通訊規格
