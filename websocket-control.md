@@ -72,3 +72,14 @@
 > > * `error_pause` 因為發生錯誤(使用者有能力修復的) 暫停列印
 > > * `completed` 列印完成; 收到此訊息後連線階段會進入 Stage 2
 > > * `aborted` 列印終止; 收到此訊息後連線階段會進入 Stage 2
+
+Example
+```js
+ws = new WebSocket("ws://localhost:8080/ws/control/FFFFFFFFFFFFFFFFFFFFFFFFF");
+ws.onmessage = function(v) { console.log(v.data);}
+ws.onclose = function(v) { console.log("CONNECTION CLOSED, code=" + v.code +
+    "; reason=" + v.reason); }
+
+// After recive connected...
+ws.send("ls")
+```
