@@ -24,7 +24,7 @@ Step2:
 > ```js
 {
     status: 'fatal',
-    symbol: 'XXX'
+    error: 'XXX'
 }
 ```
 > 其中 XXX 為錯誤細節(目前未定：前端目前可先直接將 XXX 做為錯誤描述)，websocket 連線會立刻中斷
