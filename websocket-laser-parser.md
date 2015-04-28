@@ -13,24 +13,54 @@ Step1: 傳送影像參數 `width pixel,height pixel,ratio,material`
 
 Step2:
 
-> * 當接受到 `continue`，請進入 step 3 傳送 bitmap 內容
-> * 當接受到 `error XXX`，其中 XXX 為錯誤細節(目前未定：前端目前可先直接將 XXX 做為錯誤描述)，websocket 連線會立刻中斷
+> * 請求成功
+> ```js
+{
+    status: 'waitting_data'
+}
+```
+> 進入 step 3 傳送 bitmap 內容
+> * 請求成功失敗
+> ```js
+{
+    status: 'fatal',
+    symbol: 'XXX'
+}
+```
+> 其中 XXX 為錯誤細節(目前未定：前端目前可先直接將 XXX 做為錯誤描述)，websocket 連線會立刻中斷
 
 Step3: 使用 binary 將 bitmap 影像傳送到 fluxghost
 
 > 資料總 bytes 必定為 width pixel * height pixel，當傳送資料達到此長度後 fluxghost 即
-> 會停止接收資料並且解算 g-code 內容，此時 server 會傳回 `ok` 表示正在解算內容
-
+> 會停止接收資料並且解算 g-code 內容，此時 server 會傳回 
+> ```js
+{
+    status: 'received'
+}
+```
+> 表示正在解算內容
 
 Step 4:
 
-> 此為預留規格，在計算 g-code 時可能可以提供計算進度，目前不會時作此功能
+> 計算 G-code 並回報進度
+> 接收格式
+> ```js
+{
+    status: 'processing',
+    prograss: 0.4, // 百分比, 0~1
+}
+```
 
 Step 5:
 
-> 解算完成後 fluxghost 會傳回 `1` 或 `1.0` (請先將傳回文字轉換成數字判斷是否等於數字型別的 1)
->
-> 接著 fluxghost 會傳回 g-code 總大小格式為 `length 12345`，其中 12345 為 g-code 總 bytes 數
+> 接收訊息
+> ```js
+{
+    status: 'complete',
+    length: 12345
+}
+```
+> length 為 g-code 總 bytes 數
 
 Step 6:
 
