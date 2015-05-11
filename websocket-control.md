@@ -59,7 +59,7 @@
 
 在 Stage 3 fluxghost 會持續傳送將印表機狀態
 
-> Send: 傳送 `pause`, `resume` 暫停或繼續列印，傳送 `stop` 會終止列印程序並且回到 Stage 2
+> Send: 傳送 `pause`, `resume` 暫停或繼續列印，傳送 `abort` 會終止列印程序並且回到 Stage 2
 >
 > Recv:
 > ```js
