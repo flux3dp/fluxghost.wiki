@@ -10,9 +10,8 @@
 在 Stage 1 為 fluxghost 正在嘗試與印表機建立連線此時會收到下列幾種文字訊息
 
 * `connecting` 表示正在嘗試與印表機連線，此訊息會以 0.3~3 秒 頻率發送
-* `timeout` 連線到印表機失敗 (印表機沒有回應)，fluxghost 送出此訊息後即中斷連線
-* `no_route` 連線到印表機失敗 (印表機存在但是網路組態不正確)，fluxghost 送出此訊息後即中斷連線
 * `connected` 已連線到印表機，進入 Stage 2 通訊規格
+* `error XXX` 連線發生錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，此訊息傳送後連線將直接被切斷。
 
 #### Stage 2
 
@@ -34,7 +33,7 @@
 >
 > Recv:
 > * `ok` 成功
-> * `error XXX` 錯誤，其中 XXX 為不定長度之文字訊息格式為 [A-Z0-9_]+
+> * `error XXX` 錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
 
 ##### 上傳檔案執行列印
 
@@ -42,10 +41,11 @@
 > 
 > Recv:
 > * `continue` 可開始上傳檔案
-> * `error XXX` 錯誤，其中 XXX 為不定長度之文字訊息格式為 [A-Z0-9_]+
+> * `error XXX` 錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
 >
-> 在收到 `continue` 後請使用 binary 上傳 gcode 內容，上傳完成後收到 `ok`。
-> 在上傳過程中如收到 `error XXX` 表示系統發生錯誤上傳被終止，其中 XXX 為不定長度之文字訊息格式為 [A-Z0-9_]+
+> 在收到 `continue` 後請使用 binary 上傳檔案內容，上傳完成後收到 `ok`，每個訊息大小請 <= 4096 bytes
+>
+> 在上傳過程中如收到 `error XXX` 表示系統發生錯誤上傳被終止，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)。
 
 ##### 開始列印
 
@@ -84,7 +84,9 @@
 > > * `completed` 列印完成; 收到此訊息後連線階段會進入 Stage 2
 > > * `aborted` 列印終止; 收到此訊息後連線階段會進入 Stage 2
 
-Example
+
+#### Javascript Example
+
 ```js
 ws = new WebSocket("ws://localhost:8080/ws/control/FFFFFFFFFFFFFFFFFFFFFFFFF");
 ws.onmessage = function(v) { console.log(v.data);}
