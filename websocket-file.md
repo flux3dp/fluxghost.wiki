@@ -10,8 +10,8 @@
 > Send: `r your/file/path`
 >
 > Recv: 
-> * `opened` 檔案已經成功開啟，接下來會用 binary 傳送資料，當資料傳送完後將會自動斷開連線
-> * `error XXX` 檔案開啟失敗，XXX 為錯誤訊息，server 將直接中止連線
+> * `opened` 檔案已經成功開啟，接下來會用 binary 傳送資料，當資料傳送完後將會自動斷開連線，每次 send binary 長度請 <= 4096 bytes
+> * `error XXX` 檔案開啟失敗，XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
 
 ##### 範例
 
