@@ -2,7 +2,7 @@
 
 * Location `ws://localhost:8080/ws/laser-parser`
 
-將 bitmap 影像轉換成 G-Code 並傳回
+將 bitmap 影像轉換成列印指令並傳回
 
 通訊流程
 
@@ -27,12 +27,12 @@ Step2:
     error: 'XXX'
 }
 ```
-> 其中 XXX 為錯誤細節(目前未定：前端目前可先直接將 XXX 做為錯誤描述)，websocket 連線會立刻中斷
+> 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
 
-Step3: 使用 binary 將 bitmap 影像傳送到 fluxghost
+Step3: 使用 binary 將 bitmap 影像傳送到 fluxghost，每次 send 資料大小請 <= 4096 bytes
 
 > 資料總 bytes 必定為 width pixel * height pixel，當傳送資料達到此長度後 fluxghost 即
-> 會停止接收資料並且解算 g-code 內容，此時 server 會傳回 
+> 會停止接收資料並且解算 g-code 內容，此時 server 會傳回
 > ```js
 {
     status: 'received'
