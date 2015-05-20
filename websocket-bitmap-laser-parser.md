@@ -1,0 +1,101 @@
+###  Websocket API: laser parser
+
+* Location `ws://localhost:8080/ws/bitmap-laser-parser`
+
+將 bitmap 影像轉換成列印指令並傳回
+
+通訊流程
+
+#### Step1: 傳送功能參數
+
+* 使用 Preset 設定參數: `0,[operation],[material]`
+
+> 說明:
+> 
+> * `[operation]`: `0` 表示切割, `1` 表示單色燒結, `2` 表示多色燒結
+> * `[material]`: 材料名稱，名稱對應表之後才會附上 (請先傳送任意字串)
+
+* 工程模式: `1,[speed],[duty cycle]`
+
+> 說明:
+>
+> * `[speed]` 移動速度
+> * `[duty cycle]` 雷射強度
+
+* 接收回應訊息
+
+> * 請求成功
+> ```js
+{status: 'ok'}
+```
+>
+> * 請求失敗
+> ```js
+{status: 'fatle', error: 'XXX'}
+```
+> 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
+
+#### Step2: 上傳點陣圖
+
+* 準備傳送點陣圖: `[width pixel],[height pixel],[position top left x],[position top left y],[position bottom right x],[position bottom right y]`
+
+> * [width pixel]: 點陣圖寬度
+> * [height pixel]: 點陣圖高度
+> * [position top left x]: 實際空間左上角座標 X
+> * [position top left y]: 實際空間左上角座標 Y
+> * [position bottom right x]: 實際空間右下角座標 X
+> * [position bottom right y]: 實際空間右下角座標 Y
+
+* 接收回應訊息
+
+> * 請求成功
+> ```js
+{status: 'continue'}
+```
+> 收到 continue 後請使用 binary 將 bitmap 影像傳送到 fluxghost，每次 send 資料大小請 <= 4096 bytes
+>
+> * 請求失敗
+> ```js
+{status: 'fatle', error: 'XXX'}
+```
+> 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
+
+* 傳送資料完成後會接收到
+
+> * 上傳成功
+> ```js
+{status: 'accept'}
+```
+> 
+> * 上傳失敗
+> ```js
+{status: 'fatle', error: 'XXX'}
+```
+> 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
+
+影像上傳完成後可以選擇 重複 Step 2 步驟上傳另一張圖檔，後上傳的圖檔會在圖層的最上端，或是直接進入 Step 3
+
+#### Step3: 計算 G-code
+
+傳送 `go` 開始計算 G-code
+
+* 在計算過程會接收到
+
+> ```js
+{
+    status: 'processing',
+    prograss: 0.4, // 百分比, 0~1
+}
+```
+
+* 計算完成後會接受到
+
+> ```js
+{
+    status: 'complete',
+    length: 12345
+}
+```
+> * length 為 g-code 總 bytes 數
+> * fluxghost 使用 binary 傳回 g-code 內容並且在傳送完成後中斷連線
+
