@@ -5,7 +5,7 @@ Welcome to the fluxghost wiki!
 > #### Local
 > 
 > * [file io](websocket-file) - Read and write file on disk
-> * [laser parser](websocket-laser-parser) - Convert bitmap to laser G-Code
+> * [bitmap laser parser](websocket-bitmap-laser-parser) - Convert bitmap to laser G-Code
 > 
 > #### Printer
 > 
