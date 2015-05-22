@@ -22,10 +22,19 @@
 > * `[name]` 為點雲名稱
 > server 回傳 `ok` 表示完成
 
-* `del_noise [name] [r]`: 移除雜訊 
+* `cut [name] [z0] [z1] [r]`: 剪裁畫面 
 
 > * `[name]` 為點雲名稱
+> * `[z0]`, `[z1]` 切除 < z0 與 > z1 的所有點位
 > * `[r]` 為半徑參數
+>
+> server 回傳 `ok` 表示完成
+
+* `delete_noise [name] [c]`: 移除雜訊
+
+> * `[name]` 為點雲名稱
+> * `[c]` 係數
+>
 > server 回傳 `ok` 表示完成
 
 * `merge [name] [x1, x2, y1, y2]` 合併點雲
