@@ -42,8 +42,8 @@
 > * bytes 4-7: Y 座標 (float)
 > * bytes 8-11: Z 座標 (float)
 > * byte 12: 點的顏色(R) (unsigned char)
-> * byte 13: 點的顏色(R) (unsigned char)
-> * byte 14: 點的顏色(R) (unsigned char)
+> * byte 13: 點的顏色(G) (unsigned char)
+> * byte 14: 點的顏色(B) (unsigned char)
 
 繼續 Step 3 階段直到收到 `finished`，接收到 `finished` 後會回到 Stage 2
 
