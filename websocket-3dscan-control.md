@@ -21,6 +21,7 @@
 
 > Recv: Text `ok [length]`
 > Then Recv: [binary]
+> Then Recv: `finished`
 
 * Send: `start` 開始 Scan 步驟，進入 Stage 3
 
