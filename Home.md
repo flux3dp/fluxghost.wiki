@@ -14,4 +14,4 @@ Welcome to the fluxghost wiki!
 > * [touch](websocket-touch) - Test if printer is available
 > * [control](websocket-control) - General printer control
 > * [3dscan-control](websocket-3dscan-control) - 3D Scan control
-> * [usb-config](websocket-usb-config-control) - Config device via USB
+> * [usb-config](websocket-usb-config) - Config device via USB
