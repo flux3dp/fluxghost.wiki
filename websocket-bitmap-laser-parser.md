@@ -1,6 +1,6 @@
 ###  Websocket API: laser parser
 
-* Location `ws://localhost:8080/ws/bitmap-laser-parser`
+* Location `ws://localhost:8000/ws/bitmap-laser-parser`
 
 將 bitmap 影像轉換成列印指令並傳回
 
