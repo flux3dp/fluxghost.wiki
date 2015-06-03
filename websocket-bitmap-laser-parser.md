@@ -41,12 +41,12 @@
 
 * 準備傳送點陣圖: `[width pixel],[height pixel],[position top left x],[position top left y],[position bottom right x],[position bottom right y]`
 
-> * [width pixel]: 點陣圖寬度 (pixel)
-> * [height pixel]: 點陣圖高度 (pixel)
-> * [position top left x]: 實際空間左上角座標 X (mm)
-> * [position top left y]: 實際空間左上角座標 Y (mm)
-> * [position bottom right x]: 實際空間右下角座標 X (mm)
-> * [position bottom right y]: 實際空間右下角座標 Y (mm)
+> * [width pixel]: 點陣圖寬度 (int, pixel)
+> * [height pixel]: 點陣圖高度 (int, pixel)
+> * [position top left x]: 實際空間左上角座標 X (float, mm)
+> * [position top left y]: 實際空間左上角座標 Y (float, mm)
+> * [position bottom right x]: 實際空間右下角座標 X (float, mm)
+> * [position bottom right y]: 實際空間右下角座標 Y (float, mm)
 
 * 接收回應訊息
 
