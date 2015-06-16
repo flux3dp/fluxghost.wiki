@@ -44,12 +44,13 @@
 * 準備傳送點陣圖: `[width pixel],[height pixel],[position top left x],[position top left y],[position bottom right x],[position bottom right y],[rotate]`
 
 > * [width pixel]: 點陣圖寬度 (int, pixel)
-> * [height pixel]: 點陣圖高度 (int, pixel)
+> * [height pixel]: 點陣圖高度 (int, pixel)  
+以圓心為原點，右方為x軸正向、上方為y軸正向，傳送已經旋轉後的座標
 > * [position top left x]: 實際空間左上角座標 X (float, mm)
 > * [position top left y]: 實際空間左上角座標 Y (float, mm)
 > * [position bottom right x]: 實際空間右下角座標 X (float, mm)
 > * [position bottom right y]: 實際空間右下角座標 Y (float, mm)
-> * [rotate]: 旋轉 (float, 徑度)
+> * [rotate]: 旋轉 (float, 逆時針旋轉徑度)
 * 接收回應訊息
 
 > * 請求成功
@@ -102,4 +103,3 @@
 ```
 > * length 為 g-code 總 bytes 數
 > * fluxghost 使用 binary 傳回 g-code 內容並且在傳送完成後中斷連線
-
