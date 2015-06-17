@@ -36,15 +36,15 @@
 >
 > 第一段回傳文字表示 chunk (點雲片段), 左邊點雲數量, 右邊點雲數量
 >
-> 第二段 binary 表示點資料，每個點使用 15 個 bytes 表示，因此 binary 長度為 `15 * (左邊點雲數量 + 右邊點雲數量)`
+> 第二段 binary 表示點資料，每個點使用 24 個 bytes 表示，因此 binary 長度為 `24 * (左邊點雲數量 + 右邊點雲數量)`
 >
 > 點資料解析，float 編碼為 little endian
 > * bytes 0-3: X 座標 (float)
 > * bytes 4-7: Y 座標 (float)
 > * bytes 8-11: Z 座標 (float)
-> * byte 12: 點的顏色(R) (unsigned char)
-> * byte 13: 點的顏色(G) (unsigned char)
-> * byte 14: 點的顏色(B) (unsigned char)
+> * byte 12~15: 點的顏色(R) (float, 0.0~1.0)
+> * byte 16~19: 點的顏色(G) (float, 0.0~1.0)
+> * byte 20~23: 點的顏色(B) (float, 0.0~1.0)
 
 繼續 Step 3 階段直到收到 `finished`，接收到 `finished` 後會回到 Stage 2
 
