@@ -22,11 +22,12 @@
 > * `[name]` 為點雲名稱
 > server 回傳 `ok` 表示完成
 
-* `cut [name] [z0] [z1] [r]`: 剪裁畫面 
+* `cut [name] [mode] [direction] [value]`: 剪裁畫面 
 
 > * `[name]` 為點雲名稱
-> * `[z0]`, `[z1]` 切除 < z0 與 > z1 的所有點位
-> * `[r]` 為半徑參數
+> * `[mode]` 對 'x', 'y', 'z' ,'r'(圓柱)做切割
+> * `direction` True 表示>=, False <=
+> * `[value]` 為切的座標值
 >
 > server 回傳 `ok` 表示完成
 
