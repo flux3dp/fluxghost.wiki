@@ -11,7 +11,7 @@
 > * `[name]` 點雲名稱 (往後會以此名稱識別此組)
 > * `[point count L]` 與 `[point count R]` 左邊點雲與右邊點雲數量
 >
-> 接收到來自 server 的 `continue` 訊息後開始上傳 binary 的點雲資料，長度應為 `15 * ([point count L] + [point count R])`
+> 接收到來自 server 的 `continue` 訊息後開始上傳 binary 的點雲資料，長度應為 `24 * ([point count L] + [point count R])`
 > 
 > 完成上傳後 server 會再傳送 `ok`
 >
