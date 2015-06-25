@@ -17,12 +17,10 @@
 >
 > 備註: [point count R] 為選擇性
 
-* `base [name]` 指定一組點雲作為原始點雲資料 (在呼叫 merge 與 export 前必要)，不能重複呼叫
-
 > * `[name]` 為點雲名稱
 > server 回傳 `ok` 表示完成
 
-* `cut [name] [mode] [direction] [value]`: 剪裁畫面 
+* `cut [in_name] [out_name] [mode] [direction] [value]`: 剪裁畫面 
 
 > * `[name]` 為點雲名稱
 > * `[mode]` 對 'x', 'y', 'z' ,'r'(圓柱)做切割
@@ -34,7 +32,7 @@
 * `delete_noise [name] [c]`: 移除雜訊
 
 > * `[name]` 為點雲名稱
-> * `[c]` 係數
+> * `[c]` 係數-> default 0.3
 >
 > server 回傳 `ok` 表示完成
 
