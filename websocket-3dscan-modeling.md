@@ -22,14 +22,14 @@
 
 * `cut [in_name] [out_name] [mode] [direction] [value]`: 剪裁畫面 
 
-> * `[name]` 為點雲名稱
+> * `[in_name]` 為欲操作點雲名稱
 > * `[mode]` 對 'x', 'y', 'z' ,'r'(圓柱)做切割
 > * `direction` True 表示>=, False <=
 > * `[value]` 為切的座標值
 >
 > server 回傳 `ok` 表示完成
 
-* `delete_noise [name] [c]`: 移除雜訊
+* `delete_noise [in_name] [out_name] [c]`: 移除雜訊
 
 > * `[name]` 為點雲名稱
 > * `[c]` 係數-> default 0.3
