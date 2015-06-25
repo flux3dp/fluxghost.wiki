@@ -20,19 +20,21 @@
 > * `[name]` 為點雲名稱
 > server 回傳 `ok` 表示完成
 
-* `cut [in_name] [out_name] [mode] [direction] [value]`: 剪裁畫面 
+* `cut [in_name] [out_name] [mode] [direction] [value]`: 手動切割點雲
 
 > * `[in_name]` 為欲操作點雲名稱
+> * `[out_name]` 為經操作後點雲名稱
 > * `[mode]` 對 'x', 'y', 'z' ,'r'(圓柱)做切割
 > * `direction` True 表示>=, False <=
 > * `[value]` 為切的座標值
 >
 > server 回傳 `ok` 表示完成
 
-* `delete_noise [in_name] [out_name] [c]`: 移除雜訊
+* `delete_noise [in_name] [out_name] [c]`: 自動移除雜訊
 
-> * `[name]` 為點雲名稱
-> * `[c]` 係數-> default 0.3
+> * `[in_name]` 為欲操作點雲名稱
+> * `[out_name]` 為經操作後點雲名稱
+> * `[c]` 係數-> default 0.3 (Standard deviation)
 >
 > server 回傳 `ok` 表示完成
 
