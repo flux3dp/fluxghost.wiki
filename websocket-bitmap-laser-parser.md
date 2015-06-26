@@ -41,7 +41,7 @@
 
 點陣圖內容一律為 256 色灰階圖，當參數設定為指定材料的 `切割` 或 `單色燒結` 時灰階圖只能有 0 / 255 兩種強度，小於 255 一律視為 0。當參數指定為材料的 `多色燒結` 時灰階強度會被自動重新轉換成材料適合的刻度 。`工程模式` 時，灰階強度即為雷射強度 (linear mapping)
 
-* 準備傳送點陣圖: `[width pixel],[height pixel],[position top left x],[position top left y],[position bottom right x],[position bottom right y],[rotate]`
+* 準備傳送點陣圖: `[width pixel],[height pixel],[position top left x],[position top left y],[position bottom right x],[position bottom right y], [rotate], [threshold]`
 
 > * [width pixel]: 點陣圖寬度 (int, pixel)
 > * [height pixel]: 點陣圖高度 (int, pixel)  
@@ -51,6 +51,7 @@
 > * [position bottom right x]: 實際空間右下角座標 X (float, mm)
 > * [position bottom right y]: 實際空間右下角座標 Y (float, mm)
 > * [rotate]: 旋轉 (float, 逆時針旋轉徑度)
+> * [threshold]: (0~255), pixel值 < threshold 才會被鐳射雕刻
 * 接收回應訊息
 
 > * 請求成功
