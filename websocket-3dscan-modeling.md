@@ -47,7 +47,7 @@
 
 * `dump [name]` 倒出指定名稱的點雲，如果沒有 `[name]` 則為現在 modeling 的點雲資料
 
-> server 回傳 `continue [point count]` 其中 [point count] 表示為點數
+> server 回傳 `continue [point count L] [point count R]` 其中 [point count] 表示為點數
 >
 > server 以 binary 傳送 points 資料，傳送完成後以 text 傳送 `ok`
 
