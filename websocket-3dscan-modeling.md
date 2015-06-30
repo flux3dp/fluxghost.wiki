@@ -13,12 +13,12 @@
 >
 > 接收到來自 server 的 `continue` 訊息後開始上傳 binary 的點雲資料，長度應為 `24 * ([point count L] + [point count R])`
 > 
-> 完成上傳後 server 會再傳送 `ok`
+> 完成上傳後 server 會再傳送 `{"status": "ok"}`
 >
 > 備註: [point count R] 為選擇性
 
 > * `[name]` 為點雲名稱
-> server 回傳 `ok` 表示完成
+> server 回傳 `{"status": "ok"}` 表示完成
 
 * `cut [in_name] [out_name] [mode] [direction] [value]`: 手動切割點雲
 
@@ -28,7 +28,7 @@
 > * `direction` True 表示>=, False <=
 > * `[value]` 為切的座標值
 >
-> server 回傳 `ok` 表示完成
+> server 回傳 `{"status": "ok"}` 表示完成
 
 * `delete_noise [in_name] [out_name] [c]`: 自動移除雜訊
 
@@ -36,23 +36,23 @@
 > * `[out_name]` 為經操作後點雲名稱
 > * `[c]` 係數-> default 0.3 (Standard deviation)
 >
-> server 回傳 `ok` 表示完成
+> server 回傳 `{"status": "ok"}` 表示完成
 
 * `merge [name] [x1, x2, y1, y2]` 合併點雲
 
 > * `[name]` 為要合併的點雲
 > * `[x1, x2, y1, y2]` 為合併用矩陣
 >
-> server 回傳 `ok` 表示完成，`merge_error` 表示合併失敗
+> server 回傳 `{"status": "ok"}` 表示完成，`merge_error` 表示合併失敗
 
 * `dump [name]` 倒出指定名稱的點雲，如果沒有 `[name]` 則為現在 modeling 的點雲資料
 
 > server 回傳 `{"status": “continue", "left": [left], “ right”:[right]}` 其中 [left] [right] 表示左右的點數
 >
-> server 以 binary 傳送 points 資料，傳送完成後以 text 傳送 `ok`
+> server 以 binary 傳送 points 資料，傳送完成後以 text 傳送 `{"status": "ok"}`
 
 * `export`: 輸出成 stl 檔案
 
 > server 回傳 `continue [length]` 其中 [length] 表示為 stl 檔案長度
 >
-> server 以 binary 傳送 stl 資料，傳送完成後以 text 傳送 `ok`
+> server 以 binary 傳送 stl 資料，傳送完成後以 text 傳送 `{"status": "ok"}`
