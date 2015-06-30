@@ -31,7 +31,7 @@
 
 #### Stage 3 (掃描階段)
 
-> Recv: Text `chunk [points count L] [points count R]`
+> Recv: Text `{"status": “chunck", "left": [left points], “ right”: [right points]}`
 > Then Recv: [binary]
 >
 > 第一段回傳文字表示 chunk (點雲片段), 左邊點雲數量, 右邊點雲數量
