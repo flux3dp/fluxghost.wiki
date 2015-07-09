@@ -38,11 +38,15 @@
 > 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
 
 #### Step2: 上傳svg檔案
+`upload [name] [svg file length]`
+* 接收到來自 server 的 `{"status": "continue"}` 訊息後開始上傳 svg 的檔案內容，長度應為 [svg file length] bytes
+> 完成上傳後 server 會再傳送 `{"status": "ok"}`
 
-svg file 僅會切割圖形外框，
+`get [name]`
+* 接收經過處理，含有剛好大小的viewbox、無填滿、僅具有黑色邊框的svg 檔案，收到來自 server 的 `{"status": "continue", "length" : [length]}` 訊息後開始上傳 svg 的檔案內容，長度應為 [length] bytes
 
-* 準備傳送點陣圖: `[width pixel], [height pixel],[position top left x],[position top left y],[position bottom right x],[position bottom right y], [rotate], [svg length]`
-
+* 傳送點: `compute [name] [width pixel], [height pixel],[position top left x],[position top left y],[position bottom right x],[position bottom right y], [rotate]`
+> * [name]: name of svg file
 > * [width pixel]: svg寬度 (int, pixel)
 > * [height pixel]: svg高度 (int, pixel)  
 以圓心為原點，右方為x軸正向、上方為y軸正向，傳送已經旋轉後的座標
@@ -51,33 +55,7 @@ svg file 僅會切割圖形外框，
 > * [position bottom right x]: 實際空間右下角座標 X (float, mm)
 > * [position bottom right y]: 實際空間右下角座標 Y (float, mm)
 > * [rotate]: 旋轉 (float, 逆時針旋轉徑度)
-> * [svg length]: svg length 檔案大小
-* 接收回應訊息
-
-> * 請求成功
-> ```js
-{status: 'continue'}
-```
-> 收到 continue 後請使用 binary 將svg檔案傳送到 fluxghost，每次 send 資料大小請 <= 4096 bytes
->
-> * 請求失敗
-> ```js
-{status: 'fatle', error: 'XXX'}
-```
-> 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
-
-* 傳送資料完成後會接收到
-
-> * 上傳成功
-> ```js
-{status: 'accept'}
-```
-> 
-> * 上傳失敗
-> ```js
-{status: 'fatle', error: 'XXX'}
-```
-> 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
+* 接收回應訊息 `{"status": "ok"}`
 
 影像上傳完成後可以選擇 重複 Step 2 步驟上傳另一張圖檔，後上傳的圖檔會在圖層的最上端，或是直接進入 Step 3
 
