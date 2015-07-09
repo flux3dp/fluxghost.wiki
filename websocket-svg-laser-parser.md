@@ -43,9 +43,10 @@
 * 完成上傳後 server 會再傳送 `{"status": "ok"}`
 
 `get [name]`
-* 接收經過處理，含有剛好大小的viewbox、無填滿、僅具有黑色邊框的svg 檔案，收到來自 server 的 `{"status": "continue", "length" : [length]}` 訊息後開始上傳 svg 的檔案內容，長度應為 [length] bytes
+* 接收經過處理，含有剛好大小的viewbox、無填滿、僅具有黑色邊框的svg 檔案，收到來自 server 的 `{"status": "continue", "length" : [length]}` 訊息後開始上傳 svg 的檔案內容，長度應為 [length] bytes  
 
-* 要求計算: `compute [name] [width pixel] [height pixel] [position top left x] [position top left y] [position bottom right x] [position bottom right y] [rotate]`
+`compute [name] [width pixel] [height pixel] [position top left x] [position top left y] [position bottom right x] [position bottom right y] [rotate]`
+* 傳送svg在真實世界大小、位置
 > * [name]: name of svg file
 > * [width pixel]: svg寬度 (int, pixel)
 > * [height pixel]: svg高度 (int, pixel)  
