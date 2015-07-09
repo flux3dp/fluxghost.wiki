@@ -10,14 +10,14 @@
 
 功能參數分為使用 Preset 設定參數或工程模式二種，每個工作階段需指定其中一種模式
 
-* 使用 Preset 設定參數: `0,[operation],[material]`
+* 使用 Preset 設定參數: `0 [operation] [material]`
 
 > 說明:
 > 
 > * `[operation]`: `0` 表示切割, `1` 表示單色燒結, `2` 表示多色燒結
 > * `[material]`: 材料名稱，名稱對應表之後才會附上 (請先傳送任意字串)
 
-* 工程模式: `1,[speed],[duty cycle]`
+* 工程模式: `1 [speed] [duty cycle]`
 
 > 說明:
 >
@@ -33,7 +33,7 @@
 >
 > * 請求失敗
 > ```js
-{status: 'fatle', error: 'XXX'}
+{status: 'fatal', error: 'XXX'}
 ```
 > 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
 
@@ -41,7 +41,7 @@
 
 點陣圖內容一律為 256 色灰階圖，當參數設定為指定材料的 `切割` 或 `單色燒結` 時灰階圖只能有 0 / 255 兩種強度，小於 255 一律視為 0。當參數指定為材料的 `多色燒結` 時灰階強度會被自動重新轉換成材料適合的刻度 。`工程模式` 時，灰階強度即為雷射強度 (linear mapping)
 
-* 準備傳送點陣圖: `[width pixel],[height pixel],[position top left x],[position top left y],[position bottom right x],[position bottom right y], [rotate], [threshold]`
+* 準備傳送點陣圖: `[width pixel] [height pixel] [position top left x] [position top left y] [position bottom right x] [position bottom right y] [rotate] [threshold]`
 
 > * [width pixel]: 點陣圖寬度 (int, pixel)
 > * [height pixel]: 點陣圖高度 (int, pixel)  
@@ -62,7 +62,7 @@
 >
 > * 請求失敗
 > ```js
-{status: 'fatle', error: 'XXX'}
+{status: 'fatal', error: 'XXX'}
 ```
 > 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
 
@@ -75,7 +75,7 @@
 > 
 > * 上傳失敗
 > ```js
-{status: 'fatle', error: 'XXX'}
+{status: 'fatal', error: 'XXX'}
 ```
 > 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
 
