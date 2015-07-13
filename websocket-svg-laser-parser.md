@@ -45,7 +45,7 @@
 `get [name]`
 * 接收經過處理，含有剛好大小的viewbox、無填滿、僅具有黑色邊框的svg 檔案，收到來自 server 的 `{"status": "continue", "length" : [length]}` 訊息後開始上傳 svg 的檔案內容，長度應為 [length] bytes  
 
-`compute [name] [width pixel] [height pixel] [position top left x] [position top left y] [position bottom right x] [position bottom right y] [rotate]`
+`compute [name] [width pixel] [height pixel] [position top left x] [position top left y] [position bottom right x] [position bottom right y] [rotate] [svg_length]`
 * 傳送svg在真實世界大小、位置
 > * [name]: name of svg file
 > * [width pixel]: svg寬度 (int, pixel)
@@ -56,6 +56,9 @@
 > * [position bottom right x]: 實際空間右下角座標 X (float, mm)
 > * [position bottom right y]: 實際空間右下角座標 Y (float, mm)
 > * [rotate]: 旋轉 (float, 逆時針旋轉徑度)
+> * [svg_length]: svg檔案的長度
+
+* 接收到來自 server 的 `{"status": "continue"}` 訊息後開始上傳 svg 的檔案內容，長度應為 [svg file length] bytes
 * 接收回應訊息 `{"status": "ok"}`
 
 影像上傳完成後可以選擇 重複 Step 2 步驟上傳另一張圖檔，後上傳的圖檔會在圖層的最上端，或是直接進入 Step 3
