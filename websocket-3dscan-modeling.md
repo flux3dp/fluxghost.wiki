@@ -51,7 +51,7 @@
 >
 > server 以 binary 傳送 points 資料，傳送完成後以 text 傳送 `{"status": "ok"}`
 
-* `export`: 輸出成 stl 檔案
+* `export [name]`: 輸出成 stl 檔案
 
 > server 回傳 `continue [length]` 其中 [length] 表示為 stl 檔案長度
 >
