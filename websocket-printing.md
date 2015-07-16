@@ -14,7 +14,7 @@
 
 `set [name] [position_x] [position_y] [position_z] [rotation_x] [rotation_y] [rotation_z] [scale]`  
 
-> 傳送模型在真實世界大小、位置  
+> 傳送模型在真實世界大小、位置，不可產生模型互相交集、或是超出列印範圍
 position 為stl file 的外接box的中心點座標，單位為mm 以原盤正中心為 (0, 0, 0), 垂直原盤向上為z軸正向
 * position_x : model x 座標
 * position_y : model y 座標
@@ -28,10 +28,8 @@ position 為stl file 的外接box的中心點座標，單位為mm 以原盤正�
 
 Step3: 開始切片
 
-傳送 `go` 開始切片
+傳送 `go [name 1] [name 2] [name 3] ...` 開始切片所列name的模型
 
 計算完成後會接受到
 `{status: "complete",length: [length]}`
 length 為 g-code 總 bytes 數
-
-fluxghost 使用 binary 傳回 g-code 內容並且在傳送完成後中斷連線
