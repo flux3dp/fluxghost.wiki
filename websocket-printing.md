@@ -31,7 +31,7 @@ Step3: 開始切片
 傳送 `go [name 1] [name 2] [name 3] ...` 開始切片所列name的模型
 
 計算完成後會接受到
-`{status: "complete",length: [length]}, time:[time]`
+`{status: "complete",length: [length]}, time:[time]`}
 > * length: 為 g-code 總 bytes 數  
 > * time: 列印所需時間  
 
