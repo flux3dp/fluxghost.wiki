@@ -24,14 +24,19 @@ position 為stl file 的外接box的中心點座標，單位為mm 以原盤正�
 * rotation_y : y軸rotation
 * rotation_z : z軸rotation
 * scale : 比例參數，stl file裡的座標值 * scale 為 單位為mm的模型大小
-接收回應訊息 `{"status": "ok"}`
+接收回應訊息 
+```js
+{"status": "ok"}
+```
 
 Step3: 開始切片
 
 傳送 `go [name 1] [name 2] [name 3] ...` 開始切片所列name的模型
 
 計算完成後會接受到
-`{status: "complete",length: [length]}, time:[time]`}
+```js
+{status: "complete",length: [length], time:[time]}
+```
 > * length: 為 g-code 總 bytes 數  
 > * time: 列印所需時間  
 
