@@ -1,0 +1,42 @@
+###  Websocket API: 3d printing slicing api
+
+* Location ws://localhost:8000/ws/3dprint-slicing
+將使用者操作後的stl檔案們切片，回傳gcode
+
+通訊流程
+
+####Step1: 上傳stl檔案
+
+`upload [name] [stl file length]`
+
+接收到來自 server 的 {"status": "continue"} 訊息後開始上傳 svg 的檔案內容，長度應為 [stl file length] bytes  
+完成上傳後 server 會再傳送 {"status": "ok"}
+
+`set [name] [position_x] [position_y] [position_z] [rotation_x] [rotation_y] [rotation_z] [scale]`  
+
+> 傳送模型在真實世界大小、位置  
+position 為stl file 的外接box的中心點座標，單位為mm 以原盤正中心為 (0, 0, 0), 垂直原盤向上為z軸正向
+* position_x : model x 座標
+* position_y : model y 座標
+* position_z : model z 座標  
+> rotation 為三個軸向旋轉的徑度角，旋轉方向遵照右手定則，有效區間[-π, π]
+* rotation_x : x軸rotation
+* rotation_y : y軸rotation
+* rotation_z : z軸rotation
+* scale : 比例參數，stl file裡的座標值 * scale 為 單位為mm的模型大小
+接收回應訊息 `{"status": "ok"}`
+
+Step3: 開始切片
+
+傳送 `go` 開始切片
+
+在計算過程會接收到
+{
+    status: 'processing',
+    prograss: 0.4, // 百分比, 0~1
+}
+計算完成後會接受到
+{status: "complete",length: [length]}
+length 為 g-code 總 bytes 數
+
+fluxghost 使用 binary 傳回 g-code 內容並且在傳送完成後中斷連線
