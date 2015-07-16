@@ -1,6 +1,6 @@
 ###  Websocket API: 3d printing slicing api
 
-* Location `ws://localhost:8000/ws/3dprint-slicing`
+* Location `ws://localhost:8000/ws/3dprint-slicing`  
 將使用者操作後的stl檔案們切片，回傳gcode
 
 通訊流程
@@ -31,6 +31,8 @@ Step3: 開始切片
 傳送 `go [name 1] [name 2] [name 3] ...` 開始切片所列name的模型
 
 計算完成後會接受到
-`{status: "complete",length: [length]}`
-length 為 g-code 總 bytes 數
-> * fluxghost 使用 binary 傳回 g-code 內容
+`{status: "complete",length: [length]}, time:[time]`
+> * length: 為 g-code 總 bytes 數  
+> * time: 列印所需時間  
+
+fluxghost 使用 binary 傳回 g-code 內容
