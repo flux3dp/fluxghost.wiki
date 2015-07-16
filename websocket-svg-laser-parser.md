@@ -48,8 +48,8 @@
 `compute [name] [width pixel] [height pixel] [position top left x] [position top left y] [position bottom right x] [position bottom right y] [rotate] [svg_length]`
 * 傳送svg在真實世界大小、位置
 > * [name]: name of svg file
-> * [width pixel]: svg寬度 (int, pixel)
-> * [height pixel]: svg高度 (int, pixel)  
+> * [width pixel]: svg真實寬度 (float, mm)
+> * [height pixel]: svg真實高度 (float, mm)  
 以圓心為原點，右方為x軸正向、上方為y軸正向，傳送已經旋轉後的座標
 > * [position top left x]: 實際空間左上角座標 X (float, mm)
 > * [position top left y]: 實際空間左上角座標 Y (float, mm)
