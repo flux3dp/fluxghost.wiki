@@ -33,3 +33,4 @@ Step3: 開始切片
 計算完成後會接受到
 `{status: "complete",length: [length]}`
 length 為 g-code 總 bytes 數
+> * fluxghost 使用 binary 傳回 g-code 內容
