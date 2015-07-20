@@ -51,7 +51,9 @@
 >
 > server 以 binary 傳送 points 資料，傳送完成後以 text 傳送 `{"status": "ok"}`
 
-* `export [name]`: 輸出成 stl 檔案
+* `export [name] [file format]`: 輸出點雲 name 成檔案
+
+支援的 file format="stl", "pcd"
 
 > server 回傳 `continue [length]` 其中 [length] 表示為 stl 檔案長度
 >
