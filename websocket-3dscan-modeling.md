@@ -47,7 +47,7 @@
 
 * `dump [name]` 倒出指定名稱的點雲，如果沒有 `[name]` 則為現在 modeling 的點雲資料
 
-> server 回傳 `{"status": “continue", "left": [left], “ right”:[right]}` 其中 [left] [right] 表示左右的點數
+> server 回傳 `{"status": "continue", "left": [left], "right":[right]}` 其中 [left] [right] 表示左右的點數
 >
 > server 以 binary 傳送 points 資料，傳送完成後以 text 傳送 `{"status": "ok"}`
 
@@ -55,6 +55,6 @@
 
 > 支援的 file format="stl", "pcd"
 
-> server 回傳 `continue [length]` 其中 [length] 表示為 stl 檔案長度
+> server 回傳 `{"status": "continue", "length":"[length]"}` 其中 [length] 表示為 stl 檔案長度
 >
 > server 以 binary 傳送 stl 資料，傳送完成後以 text 傳送 `{"status": "ok"}`
