@@ -53,7 +53,7 @@
 
 * `export [name] [file format]`: 輸出點雲 name 成檔案
 
-支援的 file format="stl", "pcd"
+> 支援的 file format="stl", "pcd"
 
 > server 回傳 `continue [length]` 其中 [length] 表示為 stl 檔案長度
 >
