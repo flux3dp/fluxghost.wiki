@@ -9,19 +9,22 @@
 
 在 Stage 1 為 fluxghost 正在嘗試與印表機建立連線此時會收到下列幾種 JSON 訊息
 
-* `{"status": "connecting"}` 表示正在嘗試與印表機連線，此訊息會以 0.3~3 秒 頻率發送
-* `{"status": "connected"}` 已連線到印表機，進入 Stage 2 通訊規格
-* `{"status": "error", "error": "XXX"}` 連線發生錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，此訊息傳送後連線將直接被切斷。
+* ⇠ `{"status": "connecting"}`
+  * 表示正在嘗試與印表機連線，此訊息會以 0.3~3 秒 頻率發送
+* ⇠ `{"status": "connected"}`
+  * 已連線到印表機，進入 Stage 2 通訊規格
+* ⇠ `{"status": "error", "error": "XXX"}`
+  * 連線發生錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，此訊息傳送後連線將直接被切斷。
 
 在收到 `connected` 訊息後 fluxghost 會嘗試將印表機切換至 Scan 狀態..
 
-* 成功時 -> `{"status": "ready"}`
-* 失敗時 -> `{"status": "error", "error": "XXX"}`
+* 成功時 ⇠ `{"status": "ready"}`
+* 失敗時 ⇠ `{"status": "error", "error": "XXX"}`
 
 當失敗時 error 會帶有失敗內容，如果要強制進入 scan mode 則傳送指令 `take_control`
 
-* 成功時 -> `{"status": "ready"}`
-* 失敗時 -> `{"status": "error", "error": "XXX"}`
+* 成功時 ⇠ `{"status": "ready"}`
+* 失敗時 ⇠ `{"status": "error", "error": "XXX"}`
 
 必須成功收到 ready 的訊息才能ˋ繼續操作
 
