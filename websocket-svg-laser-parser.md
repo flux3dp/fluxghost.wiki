@@ -65,7 +65,7 @@
 
 #### Step3: 計算 G-code
 
-傳送 `go` 開始計算 G-code
+傳送 `go [name 1] [name 2] ... ` 開始計算 G-code
 
 * 在計算過程會接收到
 
