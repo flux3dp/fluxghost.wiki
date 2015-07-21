@@ -5,7 +5,9 @@
 連線到指定序號的印表機，請將 `[serial]` 替換為印表機序號
 建立 WebSocket 連線後連線狀態會進入 Stage 1 狀態
 
-#### Stage 1 (與印表機連線階段)
+#### Stage 1
+
+##### 連線階段
 
 在 Stage 1 為 fluxghost 正在嘗試與印表機建立連線此時會收到下列幾種 JSON 訊息
 
@@ -16,17 +18,23 @@
 * ⇠ `{"status": "error", "error": "XXX"}`
   * 連線發生錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，此訊息傳送後連線將直接被切斷。
 
-在收到 `connected` 訊息後 fluxghost 會嘗試將印表機切換至 Scan 狀態..
+##### 啟動掃描階段
+
+在收到 `connected` 訊息後 fluxghost 會嘗試將印表機切換至 Scan 狀態：
 
 * 成功時 ⇠ `{"status": "ready"}`
 * 失敗時 ⇠ `{"status": "error", "error": "XXX"}`
+  * 當失敗時由 error 會帶有失敗內容
 
-當失敗時 error 會帶有失敗內容，如果要強制進入 scan mode 則傳送指令 `take_control`
+當收到 error 時可用兩種指令進入 Scan 狀態：
 
+* ➥ `retry` 或是 `take_control`
 * 成功時 ⇠ `{"status": "ready"}`
 * 失敗時 ⇠ `{"status": "error", "error": "XXX"}`
 
-必須成功收到 ready 的訊息才能ˋ繼續操作
+`retry` 會嘗試軟性重試，`take_control` 會嘗試發動 kick 指令踢掉其他佔用連線的使用者
+
+**必須確實收到 ready 訊息 才會進入 Stage 2**
 
 #### Stage 2 (掃描可用階段)
 
