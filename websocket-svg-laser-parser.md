@@ -65,7 +65,8 @@
 
 #### Step3: 計算 G-code
 
-傳送 `go [name 1] [name 2] ... ` 開始計算 G-code
+傳送 `go [name 1] [name 2] ... [bitmap length]` 開始計算 G-code
+* 接收到來自 server 的 `{"status": "continue"}` 訊息後開始上傳 bitmap 的內容，長度應為 [bitmap length] bytes
 
 * 在計算過程會接收到
 
