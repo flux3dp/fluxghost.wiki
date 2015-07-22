@@ -29,6 +29,13 @@ position 為stl file 的外接box的中心點座標，單位為mm 以原盤正�
 {"status": "ok"}
 ```
 
+`delete [name]`
+delete某物件
+回傳
+```js
+{"status": "ok"}
+```
+
 Step3: 開始切片
 
 傳送 `go [name 1] [name 2] [name 3] ...` 開始切片所列name的模型
@@ -36,6 +43,10 @@ Step3: 開始切片
 計算完成後會接受到
 ```js
 {status: "complete",length: [length], time:[time]}
+```
+所列name必須都有set過，否則會收到
+```js
+{status: "fatal", "error": "[name] not set yet"}
 ```
 > * length: 為 g-code 總 bytes 數  
 > * time: 列印所需時間  
