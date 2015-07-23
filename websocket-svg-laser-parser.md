@@ -45,11 +45,11 @@
 `get [name]`
 * 接收經過處理，含有剛好大小的viewbox、無填滿、僅具有黑色邊框的svg 檔案，收到來自 server 的 `{"status": "continue", "length" : [length]}` 訊息後開始上傳 svg 的檔案內容，長度應為 [length] bytes  
 
-`compute [name] [width pixel] [height pixel] [position top left x] [position top left y] [position bottom right x] [position bottom right y] [rotate] [svg_length] [bitmap_length]`
+`compute [name] [width] [height] [position top left x] [position top left y] [position bottom right x] [position bottom right y] [rotate] [svg_length] [bitmap_length]`
 * 傳送svg在真實世界大小、位置
 > * [name]: name of svg file
-> * [width pixel]: svg真實寬度 (float, mm)
-> * [height pixel]: svg真實高度 (float, mm)  
+> * [width]: svg真實寬度 (float, mm)
+> * [height]: svg真實高度 (float, mm)  
 以圓心為原點，右方為x軸正向、上方為y軸正向，傳送已經旋轉後的座標
 > * [position top left x]: 實際空間左上角座標 X (float, mm)
 > * [position top left y]: 實際空間左上角座標 Y (float, mm)
