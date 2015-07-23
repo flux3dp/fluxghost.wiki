@@ -12,7 +12,7 @@
 接收到來自 server 的 `{"status": "continue"}` 訊息後開始上傳 stl 的檔案內容，長度應為 [stl file length] bytes  
 完成上傳後 server 會再傳送 `{"status": "ok"}`
 
-`set [name] [position_x] [position_y] [position_z] [rotation_x] [rotation_y] [rotation_z] [scale]`  
+`set [name] [position_x] [position_y] [position_z] [rotation_x] [rotation_y] [rotation_z] [scale_x] [scale_y] [scale_z]`  
 
 > 傳送模型在真實世界大小、位置，不可產生模型互相交集、或是超出列印範圍
 position 為stl file 的外接box的中心點座標，單位為mm 以原盤正中心為 (0, 0, 0), 垂直原盤向上為z軸正向
@@ -23,7 +23,9 @@ position 為stl file 的外接box的中心點座標，單位為mm 以原盤正�
 * rotation_x : x軸rotation
 * rotation_y : y軸rotation
 * rotation_z : z軸rotation
-* scale : 比例參數，stl file裡的座標值 * scale 為 單位為mm的模型大小
+* scale_x : 比例參數，stl file裡的座標值 * scale 為 單位為mm的模型大小
+* scale_y : 比例參數，stl file裡的座標值 * scale 為 單位為mm的模型大小
+* scale_z : 比例參數，stl file裡的座標值 * scale 為 單位為mm的模型大小
 接收回應訊息 
 ```js
 {"status": "ok"}
