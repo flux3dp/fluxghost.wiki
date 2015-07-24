@@ -44,10 +44,11 @@ Step3: 開始切片
 
 計算完成後會接受到
 ```js
-{status: "complete",length: [length], time:[time]}
+{status: "complete",length: [length], time: [time] ,filament_length:[filament_length]}
 ```
 > * length: 為 g-code 總 bytes 數  
-> * time: 列印所需時間  
+> * time: 列印所需時間，單位 sec
+> * filament_length:所約filament長度，單位 mm
 
 fluxghost 使用 binary 傳回 g-code 內容
 
