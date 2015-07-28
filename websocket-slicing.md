@@ -56,3 +56,23 @@ fluxghost 使用 binary 傳回 g-code 內容
 ```js
 {status: "fatal", "error": "[name] not set yet"}
 ```
+
+#### Advanced Setting
+`set_advance [layer_height] [infill] [traveling] [extruding] [temperture] [support_type]`
+
+> * layer_height (0.02 - 0.3 mm)
+> * infill (0 - 100 %)
+> * traveling (5 - 200 speed)
+> * extruding (5 - 200 speed)
+> * temperature (160 - 250 C)
+> * support_type (1 = touch buildplate, 2 = everywhere)
+
+如果資料正確，將會回送
+```js
+{status:"ok"}
+```
+
+如果設定有錯誤，將會回送
+```js
+{status:"fatal", error: "error message"}
+```
