@@ -58,7 +58,7 @@ fluxghost 使用 binary 傳回 g-code 內容
 ```
 
 #### Advanced Setting
-`set_advance [layer_height] [infill] [traveling] [extruding] [temperture] [support_type]`
+`set_params [layer_height] [infill] [traveling] [extruding] [temperture] [support_type]`
 
 > * layer_height (0.02 - 0.3 mm)
 > * infill (0 - 100 %)
@@ -68,7 +68,7 @@ fluxghost 使用 binary 傳回 g-code 內容
 > * support_type (1 = touch buildplate, 2 = everywhere)
 
 如欲使用預設值，可輸入下面指令  
-`set_advance default`
+`set_params default`
 
 如果資料正確，將會回送
 ```js
