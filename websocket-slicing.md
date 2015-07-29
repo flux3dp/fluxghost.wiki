@@ -67,7 +67,7 @@ fluxghost 使用 binary 傳回 g-code 內容
 > * temperature (160 - 250 C)
 > * support_type (1 = touch buildplate, 2 = everywhere)
 
-如欲使用預設值，可輸入下面指令
+如欲使用預設值，可輸入下面指令  
 `set_advance default`
 
 如果資料正確，將會回送
