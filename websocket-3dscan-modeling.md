@@ -38,10 +38,11 @@
 >
 > server 回傳 `{"status": "ok"}` 表示完成
 
-* `merge [name] [x1, x2, y1, y2]` 合併點雲
+* `merge [name] [x] [y] [z] [rx] [ry] [rz]` 合併點雲
 
 > * `[name]` 為要合併的點雲
-> * `[x1, x2, y1, y2]` 為合併用矩陣
+> * `x, y, z` 為點雲的位置
+> * `rx, ry, rz` 為三軸轉的角度(radius)
 >
 > server 回傳 `{"status": "ok"}` 表示完成，`merge_error` 表示合併失敗
 
