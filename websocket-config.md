@@ -30,7 +30,8 @@ ws.onopen = function() {
 >
 > * data_length: data_length 寫入binary 長度
 > Recv: 
-> * `{"status": "opened"}` 檔案已經成功開啟，請使用 binary 傳送資料，當資料傳送完後請 `斷開連線`
+> * `{"status": "opened"}` 檔案已經成功開啟，請使用 binary 傳送資料
+> * 傳送結束之後server回傳`{"status": "ok"}`
 > * `error XXX` 檔案開啟失敗，XXX 為錯誤訊息，server 將直接中止連線
 
 ```js
