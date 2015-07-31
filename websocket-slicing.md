@@ -58,8 +58,8 @@ fluxghost 使用 binary 傳回 g-code 內容
 ```
 
 #### Advanced Setting
-`set_params [parameter] [value]`
-一次set一個參數，可多次call，如果沒設定過就會是default
+`set_params [parameter] [value]`  
+一次set一個參數，可多次call，如果沒設定過就會是default  
 support parameter:
 > * print_speed("slow" or "Fast")
 > * material("pla")
