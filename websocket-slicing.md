@@ -58,8 +58,13 @@ fluxghost 使用 binary 傳回 g-code 內容
 ```
 
 #### Advanced Setting
-`set_params [layer_height] [infill] [traveling] [extruding] [temperture] [support_type]`
-
+`set_params [parameter] [value]`
+一次set一個參數，可多次call，如果沒設定過就會是default
+support parameter:
+> * print_speed("slow" or "Fast")
+> * material("pla")
+> * raft(1 = on, 0 = off)
+> * support(1 = on, 0 = off)
 > * layer_height (0.02 - 0.3 mm)
 > * infill (0 - 100 %)
 > * traveling (5 - 200 speed)
@@ -68,7 +73,7 @@ fluxghost 使用 binary 傳回 g-code 內容
 > * support_type (1 = touch buildplate, 2 = everywhere)
 
 如欲使用預設值，可輸入下面指令  
-`set_params default`
+`set_params [parameter] default`
 
 如果資料正確，將會回送
 ```js
