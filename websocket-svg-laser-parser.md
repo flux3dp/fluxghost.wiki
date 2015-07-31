@@ -65,7 +65,7 @@
 影像上傳完成後可以選擇 重複 Step 2 步驟上傳另一張圖檔，後上傳的圖檔會在圖層的最上端，或是直接進入 Step 3
 
 `set_params [key] [value]`  
-* 支援的參數：  
+* 支援的參數:  
 > * [object_height]: 物體高度(會隨之調整雷射高度)，單位為mm  
 > * [laser_speed]: laser移動速度，單位mm/s  
 > * [power]: 強度大小 0~100% 
