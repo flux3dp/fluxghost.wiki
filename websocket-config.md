@@ -26,8 +26,9 @@ ws.onopen = function() {
 
 #### 寫入設定
 
-> Send: `w your/key`
+> Send: `w your/key data_length`
 >
+> * data_length: data_length 寫入binary 長度
 > Recv: 
 > * `{"status": "opened"}` 檔案已經成功開啟，請使用 binary 傳送資料，當資料傳送完後請 `斷開連線`
 > * `error XXX` 檔案開啟失敗，XXX 為錯誤訊息，server 將直接中止連線
