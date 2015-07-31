@@ -6,38 +6,7 @@
 
 通訊流程
 
-#### Step1: 傳送功能參數
-
-功能參數分為使用 Preset 設定參數或工程模式二種，每個工作階段需指定其中一種模式
-
-* 使用 Preset 設定參數: `0 [operation] [material]`
-
-> 說明:
-> 
-> * `[operation]`: `0` 表示切割, `1` 表示單色燒結, `2` 表示多色燒結
-> * `[material]`: 材料名稱，名稱對應表之後才會附上 (請先傳送任意字串)
-
-* 工程模式: `1 [speed] [duty cycle]`
-
-> 說明:
->
-> * `[speed]` 移動速度
-> * `[duty cycle]` 雷射強度
-
-* 接收回應訊息
-
-> * 請求成功
-> ```js
-{status: 'ok'}
-```
->
-> * 請求失敗
-> ```js
-{status: 'fatal', error: 'XXX'}
-```
-> 其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，錯誤信息傳送後 websocket 連線會立刻中斷
-
-#### Step2: 上傳svg檔案
+#### Step1: 上傳svg檔案
 `upload [name] [svg file length]`
 * 接收到來自 server 的 `{"status": "continue"}` 訊息後開始上傳 svg 的檔案內容，長度應為 [svg file length] bytes
 * 完成上傳後 server 會再傳送 `{"status": "ok"}`
@@ -71,7 +40,7 @@
 > * [power]: 強度大小 0~100% 
 
 
-#### Step3: 計算 G-code
+#### Step2: 計算 G-code
 
 傳送 `go [name 1] [name 2] ... ` 開始計算 G-code
 
