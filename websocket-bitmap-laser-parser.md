@@ -56,7 +56,7 @@
 > * [laser_speed]: laser移動速度，單位mm/s  
 > * [power]: 強度大小 0~100% 
 
-#### Step3: 計算 G-code
+#### Step2: 計算 G-code
 
 傳送 `go` 開始計算 G-code
 
