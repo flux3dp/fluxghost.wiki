@@ -64,6 +64,13 @@
 
 影像上傳完成後可以選擇 重複 Step 2 步驟上傳另一張圖檔，後上傳的圖檔會在圖層的最上端，或是直接進入 Step 3
 
+`set_params [key] [value]`  
+* 支援的參數：
+> * [object_height] mm
+> * [laser_speed] mm/s
+> * [power] 0~100 % 
+
+
 #### Step3: 計算 G-code
 
 傳送 `go [name 1] [name 2] ... ` 開始計算 G-code
