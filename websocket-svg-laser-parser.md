@@ -14,7 +14,7 @@
 `get [name]`
 * 接收經過處理，含有剛好大小的viewbox、無填滿、僅具有黑色邊框的svg 檔案，收到來自 server 的 `{"status": "continue", "length" : [length], "width": [width], "height": [height]}` 訊息後開始上傳 svg 的檔案內容，長度應為 [length] bytes, 還有svg的寬與高  
 
-`compute [name] [width] [height] [position top left x] [position top left y] [position bottom right x] [position bottom right y] [rotate] [svg_length] [bitmap_length]`
+`compute [name] [width] [height] [position top left x] [position top left y] [position bottom right x] [position bottom right y] [rotate] [svg_length] [bitmap_w] [bitmap_h]`
 * 傳送svg在真實世界大小、位置
 > * [name]: name of svg file
 > * [width]: svg真實寬度 (float, mm)
@@ -26,7 +26,9 @@
 > * [position bottom right y]: 實際空間右下角座標 Y (float, mm)
 > * [rotate]: 旋轉 (float, 逆時針旋轉徑度)
 > * [svg_length]: svg檔案的長度
-> * [bitmap_length]: 預覽圖bitmap的長度
+> * [bitmap_w]: 預覽圖bitmap的width
+> * [bitmap_h]: 預覽圖bitmap的height  
+>  bitmap 理論上只有黑白兩色
 
 * 接收到來自 server 的 `{"status": "continue"}` 訊息後開始依序上傳 svg和bitmap 的檔案內容，長度應為 [svg file length] + [bitmap_length] bytes
 * 接收回應訊息 `{"status": "ok"}`
