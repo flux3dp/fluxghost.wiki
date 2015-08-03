@@ -30,7 +30,7 @@
 > * [bitmap_h]: 預覽圖bitmap的height  
 >  bitmap 理論上只有黑白兩色
 
-* 接收到來自 server 的 `{"status": "continue"}` 訊息後開始依序上傳 svg和bitmap 的檔案內容，長度應為 [svg file length] + [bitmap_length] bytes
+* 接收到來自 server 的 `{"status": "continue"}` 訊息後開始依序上傳 svg和bitmap 的檔案內容，長度應為 [svg file length] + [bitmap_w * bitmap_h] bytes
 * 接收回應訊息 `{"status": "ok"}`
 
 影像上傳完成後可以選擇 重複 Step 2 步驟上傳另一張圖檔，後上傳的圖檔會在圖層的最上端，或是直接進入 Step 3
