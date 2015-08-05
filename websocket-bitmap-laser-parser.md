@@ -54,7 +54,8 @@
 * 支援的參數:  
 > * [object_height]: 物體高度(會隨之調整雷射高度)，單位為mm  
 > * [laser_speed]: laser移動速度，單位mm/s  
-> * [power]: 強度大小 0~100% 
+> * [power]: 強度大小 0.0 ~ 1.0
+* 接收回應訊息 `{"status": "ok"}`
 
 #### Step2: 計算 G-code
 
