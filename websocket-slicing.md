@@ -66,7 +66,7 @@ support parameter:
 > * raft(1 = on, 0 = off)
 > * support(1 = on, 0 = off)
 > * layer_height (0.02 - 0.3 mm)
-> * infill (0 - 100 %)
+> * infill (0.0 ~ 1.0)
 > * traveling (5 - 200 speed)
 > * extruding (5 - 200 speed)
 > * temperature (160 - 250 C)
@@ -74,6 +74,9 @@ support parameter:
 
 如欲使用預設值，可輸入下面指令  
 `set_params [parameter] default`
+
+> * [power]: 強度大小 0.0 ~ 1.0
+* 接收回應訊息 `{"status": "ok"}`
 
 如果資料正確，將會回送
 ```js
