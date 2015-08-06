@@ -44,7 +44,7 @@
 > * `[name_2]` 為要合併上name_base的點雲
 > * `x, y, z` 為name_2的位置
 > * `rx, ry, rz` 為name_2三軸轉的角度(radius)
-> * `[out_name]` 為存放結果的點雲，若合併失敗，則會為name_base
+> * `[out_name]` 為存放結果的點雲，若合併失敗，則會為name_base  
 > server 回傳 `{"status": "ok"}` 表示完成，`{status: "fatal", "error": "merge fail"}` 表示合併失敗
 
 * `dump [name]` 倒出指定名稱的點雲，如果沒有 `[name]` 則為現在 modeling 的點雲資料
