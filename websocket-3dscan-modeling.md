@@ -38,14 +38,20 @@
 >
 > server 回傳 `{"status": "ok"}` 表示完成
 
-* `merge [name_base] [name_2] [x] [y] [z] [rx] [ry] [rz] [out_name]` 合併點雲
+* `merge [name_base] [name_2] [x] [y] [z] [rx] [ry] [rz] [out_name]` 手動合併點雲
 
 > * `[name_base]` 為要被合併的點雲(基準點雲，不動)
 > * `[name_2]` 為要合併上name_base的點雲
 > * `x, y, z` 為name_2的位置
 > * `rx, ry, rz` 為name_2三軸轉的角度(radius)
-> * `[out_name]` 為存放結果的點雲，若合併失敗，則會為name_base  
-> server 回傳 `{"status": "ok"}` 表示完成，`{status: "fatal", "error": "merge fail"}` 表示合併失敗
+> * `[out_name]` 為存放結果的點雲
+> server 回傳 `{"status": "ok"}` 表示完成
+
+* `auto_merge [name_base] [name_2] [out_name]` 自動合併點雲
+> * `[name_base]` 為要被合併的點雲(基準點雲，不動)
+> * `[name_2]` 為要合併上name_base的點雲
+> * `[out_name]` 為存放結果的點雲，若合併失敗，out_name的內容則會為name_base  
+> server 回傳 `{"status": "ok"}` 表示完成，`{status: "fail"}` 表示合併失敗，out_name的內容為name_base  
 
 * `dump [name]` 倒出指定名稱的點雲，如果沒有 `[name]` 則為現在 modeling 的點雲資料
 
