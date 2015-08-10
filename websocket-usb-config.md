@@ -67,7 +67,7 @@
 
 #### 取得無線網路狀態
 
-* ➥ `get wlan0`
+* ➥ `get network`
 * ⇠ 
   * Success: `{"status": "ok", "ssid": "[SSID]", "ip": "x.x.x.x"}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
