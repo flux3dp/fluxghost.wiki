@@ -39,21 +39,21 @@
 
 ##### 無密碼網路
 
-* ➥ `set wlan0 {"ssid": "[SSID]", "security": ""}`
+* ➥ `set network {"ssid": "[SSID]", "security": "", "method": "dhcp"}`
 * ⇠ 
   * Success: `{"status": "ok", "wifi": true}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 ##### WEP 網路
 
-* ➥ `set wlan0 {"ssid": "[SSID]", "security": "WEP", "wepkey": "[PASSWORD]"}`
+* ➥ `set network {"ssid": "[SSID]", "security": "WEP", "wepkey": "[PASSWORD]", "method": "dhcp"}`
 * ⇠ 
   * Success: `{"status": "ok", "wifi": true}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 ##### WPA/WPA2 PSK 網路
 
-* ➥ `set wlan0 {"ssid": "[SSID]", "security": "WPA-PSK"|"WPA2-PSK", "psk": "[PASSWORD]"}`
+* ➥ `set network {"ssid": "[SSID]", "security": "WPA-PSK"|"WPA2-PSK", "psk": "[PASSWORD]", "method": "dhcp"}`
 * ⇠ 
   * Success: `{"status": "ok", "wifi": true}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
@@ -61,6 +61,9 @@
 ##### 使用者自行指定 IP 時在 dictionary 加入下列選項
 
 `{"ip": "x.x.x.x", "mask": 24, "route": "y.y.y.y", "nameservers": ["z.z.z.z"]}`
+
+並且將 `"method"="dhcp"` 改為 `"method"="static"`
+
 
 #### 取得無線網路狀態
 
