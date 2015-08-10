@@ -19,16 +19,11 @@
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 
-#### 設定/讀取印表機名稱
+#### 設定印表機基本資料名稱
 
-* ➥ `get name`
+* ➥ `set general {"name": "[printer name]"}`
 * ⇠ 
-  * Success: `{"status": "ok", "name": "[name]"}`
-  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
-
-* ➥ `set name [YOUR NAME]`
-* ⇠ 
-  * Success: `{"status": "ok", "name": "[name]"}`
+  * Success: `{"status": "ok"}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 
