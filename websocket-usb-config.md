@@ -39,21 +39,21 @@
 
 ##### 無密碼網路
 
-* ➥ `set network {"ssid": "[SSID]", "security": "", "method": "dhcp"}`
+* ➥ `set network {"wifi_mode": "client", "ssid": "[SSID]", "security": "", "method": "dhcp"}`
 * ⇠ 
   * Success: `{"status": "ok", "wifi": true}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 ##### WEP 網路
 
-* ➥ `set network {"ssid": "[SSID]", "security": "WEP", "wepkey": "[PASSWORD]", "method": "dhcp"}`
+* ➥ `set network {"wifi_mode": "client", "ssid": "[SSID]", "security": "WEP", "wepkey": "[PASSWORD]", "method": "dhcp"}`
 * ⇠ 
   * Success: `{"status": "ok", "wifi": true}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 ##### WPA/WPA2 PSK 網路
 
-* ➥ `set network {"ssid": "[SSID]", "security": "WPA-PSK"|"WPA2-PSK", "psk": "[PASSWORD]", "method": "dhcp"}`
+* ➥ `set network {"wifi_mode": "client", "ssid": "[SSID]", "security": "WPA-PSK"|"WPA2-PSK", "psk": "[PASSWORD]", "method": "dhcp"}`
 * ⇠ 
   * Success: `{"status": "ok", "wifi": true}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
@@ -64,6 +64,9 @@
 
 並且將 `"method"="dhcp"` 改為 `"method"="static"`
 
+##### AP 模式
+
+將 `"wifi_mode": "client"` 改為 "wifi_mode": "host"`
 
 #### 取得無線網路狀態
 
