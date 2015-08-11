@@ -66,7 +66,7 @@
 
 ##### AP 模式
 
-將 `"wifi_mode": "client"` 改為 "wifi_mode": "host"`
+將 `"wifi_mode": "client"` 改為 `"wifi_mode": "host"`
 
 #### 取得無線網路狀態
 
