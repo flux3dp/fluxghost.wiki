@@ -70,7 +70,6 @@ support parameter:
 > * traveling (5 - 200 speed)
 > * extruding (5 - 200 speed)
 > * temperature (160 - 250 C)
-> * support_type (1 = touch buildplate, 2 = everywhere)
 
 如欲使用預設值，可輸入下面指令  
 `set_params [parameter] default`
