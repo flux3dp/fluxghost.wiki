@@ -61,14 +61,14 @@ fluxghost 使用 binary 傳回 g-code 內容
 `set_params [parameter] [value]`  
 一次set一個參數，可多次call，如果沒設定過就會是default  
 support parameter:
-> * print_speed("slow" or "Fast")
+> * printSpeed("slow" or "Fast")
 > * material("pla")
 > * raft(1 = on, 0 = off)
 > * support(1 = on, 0 = off)
-> * layer_height (0.02 - 0.3 mm)
+> * layerHeight (0.02 - 0.3 mm)
 > * infill (0.0 ~ 1.0)
-> * traveling (5 - 200 speed)
-> * extruding (5 - 200 speed)
+> * travelingSpeed (5 - 200 speed)
+> * extrudingSpeed (5 - 200 speed)
 > * temperature (160 - 250 C)
 
 如欲使用預設值，可輸入下面指令  
