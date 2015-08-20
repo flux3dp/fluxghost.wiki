@@ -84,5 +84,5 @@ support parameter:
 
 如果設定有錯誤，將會回送
 ```js
-{status:"fatal", error: "error message"}
+{status:"error", error: "wrong parameter: [input key]"}
 ```
