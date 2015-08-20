@@ -61,7 +61,7 @@ fluxghost 使用 binary 傳回 g-code 內容
 `set_params [parameter] [value]`  
 一次set一個參數，可多次call，如果沒設定過就會是default  
 support parameter:
-> * printSpeed("slow" or "Fast")
+> * printSpeed("slow" or "fast")
 > * material("pla")
 > * raft(1 = on, 0 = off)
 > * support(1 = on, 0 = off)
