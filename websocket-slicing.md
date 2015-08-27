@@ -88,7 +88,7 @@ support parameter:
 ```
 
 `advanced_setting [content]`
-進階切片設定
+超級進階切片設定
 
 如果資料正確，將會回送
 ```js
