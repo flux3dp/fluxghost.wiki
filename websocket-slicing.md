@@ -86,3 +86,15 @@ support parameter:
 ```js
 {status:"error", error: "wrong parameter: [input key]"}
 ```
+
+`advanced_setting [content]`
+進階切片設定
+
+如果資料正確，將會回送
+```js
+{status:"ok"}
+```
+如果設定有錯誤，將會回送
+```js
+{status:"error", error: "[error message]"}
+```
