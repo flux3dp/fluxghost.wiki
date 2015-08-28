@@ -40,7 +40,8 @@ delete某物件
 
 Step3: 開始切片
 
-傳送 `go [name 1] [name 2] [name 3] ...` 開始切片所列name的模型
+傳送 `go [name 1] [name 2] [name 3] ...` 
+開始切片所列name的模型
 
 計算完成後會接受到
 ```js
@@ -61,6 +62,11 @@ fluxghost 使用 binary 傳回 g-code 內容
 ```js
 {status: "error", "error": "[name] not set yet"}
 ```
+
+傳送 `get_path`  
+server回傳最後一次切片之結果路徑資料
+資料為text
+格式如下:
 
 #### Advanced Setting
 `set_params [parameter] [value]`  
