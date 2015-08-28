@@ -52,9 +52,14 @@ Step3: 開始切片
 
 fluxghost 使用 binary 傳回 g-code 內容
 
+若切片失敗會收到
+```js
+{status: "error", "error": "[error message] "}
+```
+
 所列name必須都有set過，否則會收到
 ```js
-{status: "fatal", "error": "[name] not set yet"}
+{status: "error", "error": "[name] not set yet"}
 ```
 
 #### Advanced Setting
