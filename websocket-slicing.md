@@ -89,7 +89,8 @@ t定義
 0:infill  
 1:perimeter  
 2:support  
-3:skirt  
+3:move  
+4:skirt  
 
 #### Advanced Setting
 `set_params [parameter] [value]`  
