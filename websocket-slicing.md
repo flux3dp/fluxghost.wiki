@@ -92,6 +92,9 @@ t定義
 3:move  
 4:skirt  
 
+如果還沒切片過就call:  
+return `{status:"error", error: "no path data to send"}`
+
 #### Advanced Setting
 `set_params [parameter] [value]`  
 一次set一個參數，可多次call，如果沒設定過就會是default  
