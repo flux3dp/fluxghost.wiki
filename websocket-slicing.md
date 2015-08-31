@@ -67,6 +67,27 @@ fluxghost 使用 binary 傳回 g-code 內容
 server回傳最後一次切片之結果路徑資料
 資料為text
 格式如下:
+type define at p(next)
+[
+[
+{ t: 0, p: [0,0,0]},
+{ t: 2, p: [1,3,7]},
+{ t: 1, p: [2,2,6]},
+{ t: 0, p: [3,1,5]}
+],
+[
+{ t: 0, p: [0,0,0]},
+{ t: 2, p: [1,3,7]},
+{ t: 1, p: [2,2,6]},
+{ t: 0, p: [3,1,5]}
+]
+,...
+]
+t定義
+0:infill  
+1:perimeter  
+2:support  
+3:skirt  
 
 #### Advanced Setting
 `set_params [parameter] [value]`  
