@@ -34,7 +34,7 @@ position 為stl file 的外接box的中心點座標，單位為mm 以原盤正�
 
 `delete [name]`  
 delete某物件
-回傳
+成功後server回傳
 ```js
 {"status": "ok"}
 ```
@@ -42,8 +42,9 @@ delete某物件
 Step3: 開始切片
 
 傳送 `upload_image [preview image length]`
+設定preview 圖片
 接收到來自 server 的 `{"status": "continue"}` 訊息後開始上傳 png 的檔案內容，長度應為 [preview image length] bytes  
-回傳
+成功後server回傳
 ```js
 {"status": "ok"}
 ```
