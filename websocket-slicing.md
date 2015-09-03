@@ -44,6 +44,11 @@ Step3: 開始切片
 傳送 `go [name 1] [name 2] [name 3] ...` 
 開始切片所列name的模型
 
+計算過程中會收到
+```js
+{"status": "computing", "message": "[message]", "percentage": [計算百分比]}
+```
+
 計算完成後會接受到
 ```js
 {status: "complete",length: [length], time: [time] ,filament_length:[filament_length]}
