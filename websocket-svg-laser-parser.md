@@ -51,12 +51,10 @@
 
 * 在計算過程會接收到
 
-> ```js
-{
-    status: 'processing',
-    prograss: 0.4, // 百分比, 0~1
-}
+```js
+{"status": "computing", "message": "[message]", "percentage": [計算百分比]}
 ```
+
 
 * 計算完成後會接受到
 
