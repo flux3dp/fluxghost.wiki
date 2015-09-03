@@ -7,10 +7,11 @@
 
 ####Step1: 上傳stl檔案
 
-`upload [name] [stl file length]`
+`upload [name] [stl file length] [preview image length]`
 
 接收到來自 server 的 `{"status": "continue"}` 訊息後開始上傳 stl 的檔案內容，長度應為 [stl file length] bytes  
-完成上傳後 server 會再傳送 `{"status": "ok"}`
+完成上傳後再傳送 preview image 內容(.png blob)
+結束後 server 會再傳送 `{"status": "ok"}`
 
 `set [name] [position_x] [position_y] [position_z] [rotation_x] [rotation_y] [rotation_z] [scale_x] [scale_y] [scale_z]`  
 
