@@ -19,6 +19,13 @@
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 
+#### 建立 Auth
+
+* ➥ `auth` 或 `auth [password]`
+* ⇠ 
+  * Success: `{"status": "ok"}`
+  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+
 #### 設定印表機基本資料名稱
 
 * ➥ `set general {"name": "[printer name]"}`
