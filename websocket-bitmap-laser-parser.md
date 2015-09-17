@@ -20,7 +20,7 @@
 > * [position bottom right x]: 實際空間右下角座標 X (float, mm)
 > * [position bottom right y]: 實際空間右下角座標 Y (float, mm)
 > * [rotate]: 旋轉 (float, 逆時針旋轉徑度)
-> * [threshold]: (0~255), pixel值 < threshold 才會被鐳射雕刻
+> * [threshold]: (0~255), pixel值 <= threshold 才會被鐳射雕刻
 * 接收回應訊息
 
 > * 請求成功
