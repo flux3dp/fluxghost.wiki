@@ -17,73 +17,111 @@
 
 在 Stage 2 為命令介面，所有 front 端送出之請求皆有相對應之回應內容
 
-##### 列舉機器上可用的檔案
+##### 常用回覆訊息格式
 
-> Send: `ls`
+###### 一般工作完成訊息
+
+> * `{"status": "ok"}` 成功
+> * `error XXX` 錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
+
+###### 二進位檔案訊息
+
+> 當機器傳回二進位資料時會先接收到 `{"status": "binary", "metatype": "[metatype]", "size": [filesize]}`
+> 然後接收到符合 size 長度的二進位 binary 訊息
+
+##### CommandTask
+
+###### `ls`
+
+* 列舉檔案
+
+> Send: `ls [路徑]`
 > 
 > Recv:
 > ```js
-> // 傳回檔案清單 (json array)
-> ["file1.gcode", "file2.gcode"]
+> {"status": "ok", "files": ["file1.gcode", "file2.gcode"], "directories": ["dir1", "dir2"]}
 > ```
 
-##### 選擇機器上的檔案執行列印
+###### `select`
+
+* 選擇機器上的檔案執行列印
 
 > Send: `select FILE_NAME`
 >
-> Recv:
-> * `ok` 成功
-> * `error XXX` 錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
+> Recv: 一般工作完成訊息
 
-##### 上傳檔案執行列印
+###### `fileinfo`
 
-> Send: `upload [filesize]` [filesize] 為 gcode 內容檔案大小 (位元組) 例如 `upload 2048` 
+* 取得檔案資訊
+
+> Send: `fileinfo FILE_NAME`
+>
+> Recv: 如果檔案訊息包含影像時會先傳送 二進位檔案訊息
+> 然後傳送 {"status": "ok", ... } 後面包含檔案的 metadata 訊息
+
+
+###### `upload`
+
+* 上傳檔案執行列印
+
+> Send: `upload [mimetype] [filesize] [target]` [mimetype] 為檔案類型, [filesize] 為檔案大小 (位元組), [target] 為上傳檔案路徑
+> [target] 省略或為 # 字號時表示只上傳檔案到列印暫存空間 (使用 start 開始列印)
+> 範例: `upload text/gcode 123 SD/mygcode.gcode`
 > 
 > Recv:
-> * `continue` 可開始上傳檔案
+> * `{"status": "continue"}` 可開始上傳檔案
 > * `error XXX` 錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
->
-> 在收到 `continue` 後請使用 binary 上傳檔案內容，上傳完成後收到 `ok`，每個訊息大小請 <= 4096 bytes
 >
 > 在上傳過程中如收到 `error XXX` 表示系統發生錯誤上傳被終止，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)。
+> 
+> * 上傳完成後收到 一般工作完成訊息
 
-##### 開始列印
+###### `cpfile`
+
+* 複製檔案
+
+> Send: `cpfile [source] [target]`
+> [target] 省略或為 # 字號時表示只上傳檔案到列印暫存空間 (使用 start 開始列印)
+> 範例: `upload text/gcode 123 SD/mygcode.gcode`
+> 
+> Recv: 一般工作完成訊息
+
+###### `mkdir`
+
+* 建立資料夾
+
+> Send: `mkdir [dirname]` [dirname] 為資料夾名稱
+> 範例: `mkdir SD/dir1`
+> 
+> Recv: 正常完成工作規格
+
+###### `rmdir`
+
+* 移除資料夾
+
+> Send: `rmdir [dirname]` [dirname] 為資料夾名稱
+> 範例: `rmdir SD/dir1`
+> 
+> Recv: 正常完成工作規格
+
+
+###### `start`
+
+* 開始列印
 
 > Send: `start`
->
-> Recv:
-> * `go` 表示指令已被接受，進入 Stage 3 通訊規格
-> * `error NO_GCODE` 表示沒有使用 `select` 或 `upload` 選擇檔案或上傳 gcode
+> Recv: 正常完成工作規格
 
-#### Stage 3
+##### PlayTask
 
-在 Stage 3 fluxghost 會持續傳送將印表機狀態
+###### `pause`
+###### `resume`
+###### `abort`
+###### `quit`
 
-> Send: 傳送 `pause`, `resume` 暫停或繼續列印，傳送 `abort` 會終止列印程序並且回到 Stage 2
->
-> Recv:
-> ```js
-> // 定期更新機器狀態
-> {
->    status: "running"
->    coordinate: [0.1, 0.2, 0.3], // [X, Y, Z]
->    extruder1_temp: 123.0 // 噴嘴1 溫度
->    fan1_speed: 123 // 風扇速度
-> }
-> ```
->
-> 欄位說明:
-> 
-> 注意: 範例中列出之欄位在每次狀態更新時不一定會出現
-> 
-> * status: 機器狀態
-> 
-> > * `running` 列印中
-> > * `pause` 暫停中
-> > * `error_pause` 因為發生錯誤(使用者有能力修復的) 暫停列印
-> > * `completed` 列印完成; 收到此訊息後連線階段會進入 Stage 2
-> > * `aborted` 列印終止; 收到此訊息後連線階段會進入 Stage 2
+##### Maintain
 
+###### `home`
 
 #### Javascript Example
 
