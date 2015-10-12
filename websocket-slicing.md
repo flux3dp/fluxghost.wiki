@@ -63,8 +63,10 @@ delete某物件
 ```
 
 #### 開始切片計算
-
-`go [name 1] [name 2] [name 3] ...`
+如果要取得 gcode:
+`go [name 1] [name 2] [name 3] ... g`  
+如果要取得 fcode:
+`go [name 1] [name 2] [name 3] ... f`
 
 開始切片所列name的模型，計算過程中會收到
 ```
