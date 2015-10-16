@@ -64,9 +64,11 @@
 
 * 上傳檔案執行列印
 
-> Send: `upload [mimetype] [filesize] [target]` [mimetype] 為檔案類型, [filesize] 為檔案大小 (位元組), [target] 為上傳檔案路徑
+> Send: `upload [mimetype] [filesize] [target] [convert]` [mimetype] 為檔案類型, [filesize] 為檔案大小 (位元組), [target] 為上傳檔案路徑
 > [target] 省略或為 # 字號時表示只上傳檔案到列印暫存空間 (使用 start 開始列印)
+> [convert] 設為1 則會將上傳的內容視為gcode，轉換為fcode
 > 範例: `upload text/gcode 123 SD/mygcode.gcode`
+> 範例: `upload text/gcode 123 SD/mygcode.gcode # 1`
 > 
 > Recv:
 > * `{"status": "continue"}` 可開始上傳檔案
