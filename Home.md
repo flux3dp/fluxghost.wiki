@@ -10,6 +10,7 @@ Welcome to the fluxghost wiki!
 > * [svg laser parser](websocket-svg-laser-parser) - Convert svg to laster G-Code
 > * [3dscan-modeling](websocket-3dscan-modeling) - 3D Scan API
 > * [slicing](websocket-slicing) - slicing 
+> * [pen holder](websocket-pen-holder) - pen holder 
 > 
 > #### Printer Operation
 > 
