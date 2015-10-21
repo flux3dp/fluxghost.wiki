@@ -42,6 +42,13 @@
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 
+#### 取得 Wifi 清單
+
+* ➥ `scan_wifi`
+* ⇠ 
+  * Success: `{"status": "ok", "wifi": [{security: 'WPA2-PSK’, ssid: 'FLUX-2.4’}, … ]}`
+  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+
 #### 設定無線網路
 
 ##### 無密碼網路
