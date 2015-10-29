@@ -69,7 +69,7 @@
 > [target] 可省略，或為 # 字號時表示只上傳檔案到列印暫存空間 (使用 start 開始列印)  
 > [convert] 可省略，設為1 則會將上傳的內容視為gcode，轉換為fcode  
 > 範例: `upload text/gcode 123 SD/mygcode.gcode`  
-> 範例: `upload text/gcode 123 SD/mygcode.gcode # 1`
+> 範例: `upload text/gcode 123 SD/mygcode.gcode 1`
 > 
 > Recv:
 > * `{"status": "continue"}` 可開始上傳檔案
