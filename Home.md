@@ -11,6 +11,7 @@ Welcome to the fluxghost wiki!
 > * [3dscan-modeling](websocket-3dscan-modeling) - 3D Scan API
 > * [slicing](websocket-slicing) - slicing 
 > * [pen holder](websocket-pen-holder) - pen holder 
+> * [fcode reader](fcode-reader) - fcode reader
 > 
 > #### Printer Operation
 > 
