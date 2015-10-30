@@ -18,6 +18,11 @@ parse fcode, 提供需要的資料
 {"status": "ok"}
 ```
 
+發生錯誤則會回傳
+```
+{"status": "error", "error": "File Broken"}
+```
+
 #### 預覽圖
 `get_img`  
 回傳fcode 內含之預覽圖片(png file)
@@ -25,7 +30,12 @@ parse fcode, 提供需要的資料
 ```
 {"status": "complete", "length": 123}
 ```
-接下來傳長度為length的binary data
+接下來傳長度為length的binary data~
+
+發生錯誤則會回傳
+```
+{"status": "error", "error": "Nothing to send"}
+```
 
 
 #### meta data
@@ -33,6 +43,11 @@ parse fcode, 提供需要的資料
 回傳fcode 內含之meta data
 ```
 {"AUTHOR": "yen", "TIME_COST": "12830.98937299769", "CREATED_AT": "2015-10-30T15:12:44Z", "HEAD_TYPE": "laser", "FILAMENT_USED": "0.0,0.0,0.0"}
+```
+
+發生錯誤則會回傳
+```
+{"status": "error", "error": "Nothing to send"}
 ```
 
 ### 噴頭移動預覽
