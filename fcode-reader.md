@@ -1,0 +1,26 @@
+###  Websocket API: fcode api
+
+* Location `ws://localhost:8000/ws/fcode-reader`  
+parse fcode, 提供需要的資料
+
+通訊流程
+
+#### 上傳fcode檔案
+
+`upload [fcode file length]`
+
+接收成功後回傳（以便繼續上傳）
+```
+{"status": "continue"}
+``` 
+訊息後開始上傳 fcode 的檔案內容，長度應為 [fcode file length] bytes，結束後 server 會再傳送 
+```
+{"status": "ok"}
+```
+
+#### meta data
+`get_meta`  
+回傳fcode 內含之meta data
+```
+{"AUTHOR": "yen", "TIME_COST": "12830.98937299769", "CREATED_AT": "2015-10-30T15:12:44Z", "HEAD_TYPE": "laser", "FILAMENT_USED": "0.0,0.0,0.0"}
+```
