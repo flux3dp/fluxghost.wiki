@@ -46,8 +46,9 @@
 
 #### Step2: 計算 G-code
 
-傳送 `go [name 1] [name 2] ... (-g/-f) ` 開始計算 G-code/ F-code
-最後一個參數若為-g or -f 則表示計算相對應的g/f code
+傳送 `go [name 1] [name 2] ... (-g/-f) ` 開始計算 G-code/ F-code  
+最後一個參數若為`-g `or `-f` 則表示計算相對應的 g/f code  
+若沒有，則預設計算fcode
 
 * 在計算過程會接收到
 
