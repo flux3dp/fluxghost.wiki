@@ -15,7 +15,7 @@
 * ➥ `connect [PORT]`
 * ⇠ 
   * Success: `{"status": "ok", "serial": "XXX", "version": "[VER]", "name":
-    "[name]", "model": "[model]", "password": [true|false]}`
+    "[name]", "model": "[model]", "password": [true|false], "uuid": "[32碼hex字串]"}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 
