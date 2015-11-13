@@ -11,6 +11,7 @@ discover 連接上後後端會在區域網路中搜尋印表機裝置
 // 搜尋到印表機後預設傳回內容 格式1 (找到印表機):
 {
     serial: "RLFPAPI7E8KXG64KG5NOWWY3T", // 序號
+    uuid: "RLFPAPI7E8KXG64KG5NOSEE090WWY3T....", // 32 碼 hex 字串
     source: "lan"                        // 來源: "lan", "cloud"
     name: "FLUX 3D Printer 1",           // 印表機名稱
     model: "flux3dp:1",                  // 硬體型號 (此內容格式未定)
