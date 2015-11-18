@@ -46,7 +46,7 @@
 
 * ➥ `scan_wifi`
 * ⇠ 
-  * Success: `{"status": "ok", "wifi": [{security: 'WPA2-PSK’, ssid: 'FLUX-2.4’}, … ]}`
+  * Success: `{"status": "ok", "wifi": [{security: 'WPA2-PSK’, ssid: 'FLUX-2.4’, rssi: [-100~0]}, … ]}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 #### 設定無線網路
