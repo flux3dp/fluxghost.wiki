@@ -49,6 +49,23 @@
 * ⇠ BINARY DATA
 * ⇠ `{"status": "ok"}`
 
+##### 檢查鏡頭狀態，使用這個功能需要時間讓pi運算
+* ➥ `scan_check`
+* ⇠ `{"status": "ok", "message": [message]}')`  
+message will be one of this:  
+  * "not open" : 相機沒拉出來
+  * "no object": 沒偵測到校正物件 (如果發現這個，是禁止校正的)
+  * "good":好棒棒 
+  * "no laser":雷射沒拉出來  
+`>>> NOTE: 現在SimulateWebsocket3DScanControl上這個指令會隨機回某個狀態 <<<`
+
+##### 校正流程，請確認有收到scan_check有收到good才能做
+* ➥ `calibrate`
+* ⇠ `{"status": "continue"}`  
+等待校正完成，SimulateWebsocket3DScanControl上會等一秒，正式應該需要若干分鐘
+完成時
+* ⇠ `{"status": "ok"}')`  
+
 ##### 設定掃描解精細度
 
 * ➥ `resolution 200`
