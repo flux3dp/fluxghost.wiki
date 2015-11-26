@@ -38,14 +38,22 @@
 >
 > server 回傳 `{"status": "ok"}` 表示完成
 
-* `merge [name_base] [name_2] [x] [y] [z] [rx] [ry] [rz] [out_name]` 手動合併點雲
 
-> * `[name_base]` 為要被合併的點雲(基準點雲，不動)
-> * `[name_2]` 為要合併上name_base的點雲
-> * `x, y, z` 為name_2的位置
-> * `rx, ry, rz` 為name_2三軸轉的角度(radius)
+* `apply_transform [name_base] [x] [y] [z] [rx] [ry] [rz] [out_name]` 旋轉移動點雲
+
+> * `[name_base]` 為要被轉換的點雲
+> * `x, y, z` 為新的中心的位置
+> * `rx, ry, rz` 為name_base三軸轉的角度(radius)
 > * `[out_name]` 為存放結果的點雲
 > server 回傳 `{"status": "ok"}` 表示完成
+
+
+* `merge [name_base] [name_2] [out_name]` 手動合併點雲
+> * `[name_base]` 為要被合併的點雲(基準點雲，不動)
+> * `[name_2]` 為要合併上name_base的點雲
+> * `[out_name]` 為存放結果的點雲
+> server 回傳 `{"status": "ok"}` 表示完成
+
 
 * `auto_merge [name_base] [name_2] [out_name]` 自動合併點雲
 > * `[name_base]` 為要被合併的點雲(基準點雲，不動)
@@ -54,7 +62,6 @@
 > server 回傳 `{"status": "ok"}` 表示完成，`{status: "fail"}` 表示合併失敗，out_name的內容為name_base  
 
 * `dump [name]` 倒出指定名稱的點雲，如果沒有 `[name]` 則為現在 modeling 的點雲資料
-
 > server 回傳 `{"status": "continue", "left": [left], "right":[right]}` 其中 [left] [right] 表示左右的點數
 >
 > server 以 binary 傳送 points 資料，傳送完成後以 text 傳送 `{"status": "ok"}`
