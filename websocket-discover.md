@@ -10,6 +10,7 @@ discover 連接上後後端會在區域網路中搜尋印表機裝置
 ```js
 // 搜尋到印表機後預設傳回內容 格式1 (找到印表機):
 {
+    alive: [true/false],                 // 機器是否有回應
     serial: "RLFPAPI7E8KXG64KG5NOWWY3T", // 序號
     uuid: "RLFPAPI7E8KXG64KG5NOSEE090WWY3T....", // 32 碼 hex 字串
     source: "lan"                        // 來源: "lan", "cloud"
