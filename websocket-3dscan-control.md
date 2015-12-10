@@ -65,6 +65,8 @@ message will be one of this:
 等待校正完成，SimulateWebsocket3DScanControl上會等一秒，正式應該需要若干分鐘
 完成時
 * ⇠ `{"status": "ok"}')`  
+校正失敗
+* ⇠ `{"status": "fail"}')`  
 
 ##### 設定掃描解精細度
 
