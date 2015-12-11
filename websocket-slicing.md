@@ -62,6 +62,7 @@ delete某物件
 {"status": "ok"}
 ```
 
+#### 其餘meta data
 `meta_option [key] [value]`  
 * 已定義的key:  
 > * [HEAD_ERROR_LEVEL]: int, Head error level  
