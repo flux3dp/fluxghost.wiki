@@ -20,6 +20,13 @@
 > * `[name]` 為點雲名稱
 > server 回傳 `{"status": "ok"}` 表示完成
 
+* `import_file [name] [filetype] [file_length]`: 上傳一組點雲資料(從檔案)
+> * `[name]` 點雲名稱 (往後會以此名稱識別此組)
+> * `[filetype]` 檔案格式，目前僅支援 `pcd`
+> 接收到來自 server 的 `continue` 訊息後開始上傳 binary 的點雲資料，長度應為 `file_length`
+> 
+> 完成上傳後 server 會再傳送 `{"status": "ok"}`
+
 * `cut [in_name] [out_name] [mode] [direction] [value]`: 手動切割點雲
 
 > * `[in_name]` 為欲操作點雲名稱
