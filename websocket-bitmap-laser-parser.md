@@ -58,6 +58,14 @@
 > * [shading]: 0 全黑色, 1 灰階  
 * 接收回應訊息 `{"status": "ok"}`
 
+`meta_option [key] [value]`  
+* 已定義的key:  
+> * [HEAD_ERROR_LEVEL]: int, Head error level  
+> * [CORRECTION]: Set correction, A=ALL, H=Do height only, N=No correction  
+> * [FILAMENT_DETECT]: Set filament detect, only for extruder type. "Y", "N"  
+> * [可插入自由字串]: [可插入自由字串]  
+* 接收回應訊息 `{"status": "ok"}`
+
 #### Step2: 計算 G-code
 傳送 `go  (-g/-f) ` 開始計算 G-code/ F-code  
 最後一個參數若為`-g `or `-f` 則表示計算相對應的 g/f code  
