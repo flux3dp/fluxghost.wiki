@@ -62,6 +62,14 @@ delete某物件
 {"status": "ok"}
 ```
 
+`meta_option [key] [value]`  
+* 已定義的key:  
+> * [HEAD_ERROR_LEVEL]: int, Head error level  
+> * [CORRECTION]: Set correction, A=ALL, H=Do height only, N=No correction  
+> * [FILAMENT_DETECT]: Set filament detect, only for extruder type. "Y", "N"  
+> * [可插入自由字串]: [可插入自由字串]  
+* 接收回應訊息 `{"status": "ok"}`
+
 #### 開始切片計算
 如果要取得 gcode:
 `go [name 1] [name 2] [name 3] ... g`  
