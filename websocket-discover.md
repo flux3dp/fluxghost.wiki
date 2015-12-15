@@ -8,17 +8,28 @@ discover 連接上後後端會在區域網路中搜尋印表機裝置
 ```js
 // 搜尋到印表機後預設傳回內容 格式1 (找到印表機):
 {
-    alive: [true/false],                 // 機器是否有回應
-    serial: "RLFPAPI7E8KXG64KG5NOWWY3T", // 序號
-    uuid: "RLFPAPI7E8KXG64KG5NOSEE090WWY3T....", // 32 碼 hex 字串
-    source: "lan"                        // 來源: "lan", "cloud"
-    name: "FLUX 3D Printer 1",           // 印表機名稱
-    model: "flux3dp:1",                  // 硬體型號 (此內容格式未定)
-    password: false,                     // 設備是否有設定密碼
+    // 機器是否有回應
+    alive: [true/false],
+    // 序號
+    serial: "RLFPAPI7E8KXG64KG5NOWWY3T",
+    // 32 碼 hex 字串
+    uuid: "RLFPAPI7E8KXG64KG5NOSEE090WWY3T....",
+    // 找到機器的來源: "lan", "cloud"
+    source: "lan"|"cloud",
+    // 裝置名稱
+    name: "FLUX 3D Printer 1",
+    // 硬體型號 (此內容格式未定)
+    model: "flux3dp:1",
+    // 設備是否有設定密碼
+    password: false,
 
-    st_ts: 123,                          // 最後狀態更新時間戳記
-    head_module: "ABC",                  // 噴頭種類 (規格未定)
-    st_prog: 0.2,                        // 列印進度 0.0 ~ 1.0
-    st_id: 16,                           // 機器狀態代碼 (數字未定)
+    // 最後狀態更新時間戳記
+    st_ts: 123,
+    // 噴頭種類
+    head_module: "EXTRUDER"|"LASER"|"N/A"|"",
+    // 列印進度 0.0 ~ 1.0
+    st_prog: 0.2,
+    // 機器狀態代碼，狀態碼參考 https://github.com/flux3dp/fluxghost/wiki/Device-Status-ID
+    st_id: 16,
 }
 ```
