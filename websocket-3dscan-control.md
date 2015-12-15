@@ -2,7 +2,7 @@
 
 * Location `ws://localhost:8080/ws/3d-scan-control/[uuid]`
 
-連線到指定序號的印表機，請將 `[serial]` 替換為印表機序號
+連線到指定序號的印表機，請將 `[uuid]` 替換為印表機序號
 建立 WebSocket 連線後連線狀態會進入 Stage 1 狀態
 
 #### Stage 1
