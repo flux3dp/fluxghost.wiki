@@ -29,7 +29,9 @@ discover 連接上後後端會在區域網路中搜尋印表機裝置
     head_module: "EXTRUDER"|"LASER"|"N/A"|"",
     // 列印進度 0.0 ~ 1.0
     st_prog: 0.2,
-    // 機器狀態代碼，狀態碼參考 https://github.com/flux3dp/fluxghost/wiki/Device-Status-ID
+    // 機器狀態代碼 (Note 1)
     st_id: 16,
 }
 ```
+
+* Note 1: 機器狀態碼參考 [Device Status ID](https://github.com/flux3dp/fluxghost/wiki/Device-Status-ID)
