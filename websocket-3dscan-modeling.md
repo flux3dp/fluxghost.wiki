@@ -62,7 +62,7 @@
 > server 回傳 `{"status": "ok"}` 表示完成
 
 
-* `auto_merge [name_base] [name_2] [out_name]` 自動合併點雲
+* `auto_alignment [name_base] [name_2] [out_name]` 自動合併點雲
 > * `[name_base]` 為要被合併的點雲(基準點雲，不動)
 > * `[name_2]` 為要合併上name_base的點雲
 > * `[out_name]` 為存放結果的點雲，若合併失敗，out_name的內容則會為name_base  
