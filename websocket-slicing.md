@@ -28,7 +28,7 @@
 ```
 失敗  
 ```
-{"status": "error", "": "[name_in] not exist"}
+{"status": "error", "error": "[name_in] not exist"}
 ```
 
 #### 設定模型位置、旋轉角度以及大小
