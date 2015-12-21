@@ -18,6 +18,19 @@
 {"status": "ok"}
 ```
 
+#### 複製stl檔案
+
+`duplicate [name_in] [name_out]`
+
+成功  
+```
+{"status": "ok"}
+```
+失敗  
+```
+{"status": "error", "": "[name_in] not exist"}
+```
+
 #### 設定模型位置、旋轉角度以及大小
 `set [name] [position_x] [position_y] [position_z] [rotation_x] [rotation_y] [rotation_z] [scale_x] [scale_y] [scale_z]`  
 
