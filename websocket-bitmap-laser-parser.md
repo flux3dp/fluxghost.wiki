@@ -51,6 +51,7 @@
 影像上傳完成後可以選擇 重複 Step 2 步驟上傳另一張圖檔，後上傳的圖檔會在圖層的最上端，或是直接進入 Step 3
 
 `clear_imgs `刪除已上傳的圖片
+* 接收回應訊息 `{"status": "ok"}`
 
 
 `set_params [key] [value]`  
