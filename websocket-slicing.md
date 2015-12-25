@@ -139,7 +139,7 @@ fluxghost 使用 binary 傳回 g-code 內容
 server 回傳```{"status": "ok"}```
 
 ##### 停止切片
-NOTE: begin_slicing本身就會做 end_slicing，可不用重複傳
+NOTE: begin_slicing本身就會做 end_slicing，可不用重複傳  
 `end_slicing`
 server 回傳```{"status": "ok"}```
 
@@ -166,7 +166,7 @@ server 回傳```{"status": "ok"}```
 ```
 server 回傳```{"status": "ok"}```結束
 
-##### 得到切出的fcode(gcode)
+##### 得到切出的fcode(gcode)  
 `get_result`
 server回傳binary，長度為[length]
 
