@@ -129,6 +129,46 @@ fluxghost 使用 binary 傳回 g-code 內容
     "error": "[name] not set yet"
 }
 ```
+#### 可停止的切片api
+##### 開始切片
+如果要取得 fcode:
+`begin_slicing [name 1] [name 2] [name 3] ... g`  
+如果要取得 fcode:
+`begin_slicing [name 1] [name 2] [name 3] ... f`  
+
+server 回傳```{"status": "ok"}```
+
+##### 停止切片
+NOTE: begin_slicing本身就會做 end_slicing，可不用重複傳
+`end_slicing`
+server 回傳```{"status": "ok"}```
+
+##### 查看切片狀態
+`report_slicing`
+回傳切片進度
+計算中會收到
+```
+{
+    "status": "computing", 
+    "message": "[message]", 
+    "percentage": [計算百分比]
+}
+```
+
+計算完成則會收到
+```
+{
+    "status": "complete", 
+    "length": [length], 
+    "time": [time], 
+    "filament_length": [filament_length]
+}
+```
+server 回傳```{"status": "ok"}```結束
+
+##### 得到切出的fcode(gcode)
+`get_result`
+server回傳binary，長度為[length]
 
 #### 取得 GCODE 列印路徑
 
