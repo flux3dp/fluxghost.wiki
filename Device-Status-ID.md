@@ -26,7 +26,7 @@ Note: 當 st_id < 0 時表示機器為被獨佔狀態
 
 * st_id = -1 某個使用者正在操作 MaintainTask
 * st_id = -2 某個使用者正在操作 ScanTask
-* st_id = 10 某個使用者正在操作 RawTask
+* st_id = -10 某個使用者正在操作 RawTask
 
 ###  ST_LABEL
 
