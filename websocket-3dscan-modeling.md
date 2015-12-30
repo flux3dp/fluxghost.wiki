@@ -17,6 +17,9 @@
 >
 > 備註: [point count R] 為選擇性
 
+* `set_params [key] [value]` :調整掃描參數  
+目前支援：'NeighborhoodDistance', 'CloseBottom', 'CloseTop', 'SegmentationDistance', 'NoiseNeighbors'
+
 > * `[name]` 為點雲名稱
 > server 回傳 `{"status": "ok"}` 表示完成
 
