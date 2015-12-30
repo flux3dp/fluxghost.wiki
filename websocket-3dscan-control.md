@@ -74,6 +74,9 @@ message will be one of this:
   * 200 為一圈的步數
 * ⇠ `{"status": "ok", "info": "200"}`
 
+##### 掃描參數調整
+set_params [key] [value]
+key should be one of theese: 'MAXLaserRange', 'MINLaserRange', 'LaserRangeMergeDistance', 'LLaserAdjustment', 'RLaserAdjustment'
 
 ##### 做一次掃描
 
