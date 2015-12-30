@@ -76,7 +76,7 @@ message will be one of this:
 
 ##### 掃描參數調整  
 `set_params [key] [value]`  
-key should be one of theese: 'MAXLaserRange', 'MINLaserRange', 'LaserRangeMergeDistance', 'LLaserAdjustment', 'RLaserAdjustment'
+key should be one of theese: 'MAXLaserRange', 'MINLaserRange', 'LaserRangeMergeDistance', 'LLaserAdjustment', 'RLaserAdjustment', 'MagnitudeThreshold'
 
 ##### 做一次掃描
 
