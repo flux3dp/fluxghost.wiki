@@ -42,7 +42,7 @@ parse fcode, 提供需要的資料
 `get_meta`  
 回傳fcode 內含之meta data
 ```
-{"AUTHOR": "yen", "TIME_COST": "12830.98937299769", "CREATED_AT": "2015-10-30T15:12:44Z", "HEAD_TYPE": "laser", "FILAMENT_USED": "0.0,0.0,0.0"}
+{"status": "complete", "metadata": {"AUTHOR": "yen", "TIME_COST": "12830.98937299769", "CREATED_AT": "2015-10-30T15:12:44Z", "HEAD_TYPE": "laser", "FILAMENT_USED": "0.0,0.0,0.0"}}
 ```
 
 發生錯誤則會回傳
@@ -52,4 +52,6 @@ parse fcode, 提供需要的資料
 
 ### 噴頭移動預覽
 `get_path`
-還沒好
+
+check here
+https://github.com/flux3dp/fluxghost/wiki/websocket-slicing#%E5%8F%96%E5%BE%97-gcode-%E5%88%97%E5%8D%B0%E8%B7%AF%E5%BE%91
