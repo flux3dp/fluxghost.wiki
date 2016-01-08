@@ -216,7 +216,7 @@ Type 定義
 ```
 {
     "status":"error", 
-    "error": "no path data to send"
+    "error": "No path data to send"
 }
 ```
 
