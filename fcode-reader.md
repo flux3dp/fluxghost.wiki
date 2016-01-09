@@ -52,6 +52,4 @@ parse fcode, 提供需要的資料
 
 ### 噴頭移動預覽
 `get_path`
-
-check here
-https://github.com/flux3dp/fluxghost/wiki/websocket-slicing#%E5%8F%96%E5%BE%97-gcode-%E5%88%97%E5%8D%B0%E8%B7%AF%E5%BE%91
+[check here](https://github.com/flux3dp/fluxghost/wiki/websocket-slicing#%E5%8F%96%E5%BE%97-gcode-%E5%88%97%E5%8D%B0%E8%B7%AF%E5%BE%91)
