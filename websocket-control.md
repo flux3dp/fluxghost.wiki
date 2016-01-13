@@ -9,11 +9,13 @@
 
 #### Stage 1
 
-在 Stage 1 為 fluxghost 正在嘗試與印表機建立連線此時會收到下列幾種文字訊息
+在 Stage 1 為 fluxghost 正在嘗試與印表機建立連線此時會收到下列訊息
 
-* `connecting` 表示正在嘗試與印表機連線，此訊息會以 0.3~3 秒 頻率發送
-* `connected` 已連線到印表機，進入 Stage 2 通訊規格
-* `error XXX` 連線發生錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，此訊息傳送後連線將直接被切斷。
+> `'{"status": "connecting", "stage": "discover"}'`
+
+* status 為 `connecting`: 表示正在嘗試與印表機連線，此訊息會以 0.3~3 秒 頻率發送
+* status 為 `connected`: 已連線到印表機，進入 Stage 2 通訊規格
+* status 為 `error`: 連線發生錯誤，參考 error 欄位 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，此訊息傳送後連線將直接被切斷。
 
 #### Stage 2
 
@@ -146,8 +148,20 @@
 
 ##### 取得正在執行工作資訊 `play info`
 
+說明：先送 json 格式 metadata, 再送影像，當影像都送完後傳回 ok
+
 > Send: `play info`
-> Recv: 請參閱 file info
+> 
+> Recv:
+> ```js
+> {"status": "playinfo", ..medadata..}
+> {"status": "binary", "mimetype": "image/png", "size": 101}
+> [binary data]
+> {"status": "binary", "mimetype": "image/png", "size": 101}
+> [binary data]
+> ...
+> {"status": "ok"}
+
 
 ##### 取得工作狀態 `play report`
 
