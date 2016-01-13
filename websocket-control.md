@@ -1,9 +1,11 @@
-###  Websocket API: control
+##  Websocket API: control
 
 * Location `ws://localhost:8080/ws/control/[uuid]`
 
 連線到指定序號的印表機，請將 `[serial]` 替換為印表機序號
 建立 WebSocket 連線後連線狀態會進入 Stage 1 狀態
+
+### 連現階段
 
 #### Stage 1
 
@@ -17,59 +19,106 @@
 
 在 Stage 2 為命令介面，所有 front 端送出之請求皆有相對應之回應內容
 
-##### 常用回覆訊息格式
+### 常用回覆訊息格式
 
-###### 一般工作完成訊息
-
+> 一般工作完成訊息
+>
 > * `{"status": "ok"}` 成功
 > * `error XXX` 錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
 
-###### 二進位檔案訊息
-
+> 二進位檔案訊息
+>
 > 當機器傳回二進位資料時會先接收到 `{"status": "binary", "metatype": "[metatype]", "size": [filesize]}`
 > 然後接收到符合 size 長度的二進位 binary 訊息
 
-##### CommandTask
+### 工作環境
 
-###### `ls`
+所有連線連入後會進入一般工作狀態 (CommandTask)，當欲使用 Maintain/Scan 等功能時將切換到其他工作環境，請參閱各指令詳細說明。
 
-* 列舉檔案
+***
+
+### CommandTask
+
+#### 檔案操作 `file`
+
+##### 列舉檔案 `file ls`
 
 > Send: `ls [路徑]`
 > 
 > Recv:
 > ```js
-> {"status": "ok", "files": ["file1.gcode", "file2.gcode"], "directories": ["dir1", "dir2"]}
+> {"status": "ok", "path": "[路徑]", "files": ["file1.gcode", "file2.gcode"], "directories": ["dir1", "dir2"]}
 > ```
 
-###### `select`
+##### 建立資料夾 `file mkdir`
 
-* 選擇機器上的檔案執行列印
+> Send: `file mkdir [路徑]`
+> 
+> Recv:
+> ```js
+> {"status": "ok", "cmd": "mkdir", "path": "[路徑]"}
+> ```
 
-> Send: `select FILE_NAME`
->
-> Recv: 一般工作完成訊息
+##### 刪除資料夾 `file rmdir`
 
-###### `fileinfo`
+> Send: `file rmdir [路徑]`
+> 
+> Recv:
+> ```js
+> {"status": "ok", "cmd": "rmdir", "path": "[路徑]"}
+> ```
 
-* 取得檔案資訊
+##### 刪除檔案 `file rmfile`
 
-> Send: `fileinfo FILE_NAME`
->
-> Recv: 如果檔案訊息包含影像時會先傳送 二進位檔案訊息
-> 然後傳送 {"status": "ok", ... } 後面包含檔案的 metadata 訊息
+> Send: `file rmfile [路徑]`
+> 
+> Recv:
+> ```js
+> {"status": "ok", "cmd": "rmfile", "path": "[路徑]"}
+> ```
 
+##### 複製檔案 `file cpfile`
 
-###### `upload`
+> Send: `file cpfile [從路徑] [到路徑]`
+> 
+> Recv:
+> ```js
+> {"status": "ok", "cmd": "cpfile", "source": "[從路徑]", "target": "[到路徑]"}
+> ```
 
-* 上傳檔案執行列印
+##### 取得檔案內容 `file fileinfo`
 
-> Send: `upload [mimetype] [filesize] [target] [convert]`  
-[mimetype] 為檔案類型, [filesize] 為檔案大小 (位元組), [target] 為上傳檔案路徑  
-> [target] 可省略，或為 # 字號時表示只上傳檔案到列印暫存空間 (使用 start 開始列印)  
-> [convert] 可省略，設為1 則會將上傳的內容視為gcode，轉換為fcode  
-> 範例: `upload text/gcode 123 SD/mygcode.gcode`  
-> 範例: `upload text/gcode 123 SD/mygcode.gcode 1`
+說明：如果檔案資訊包含影像時會先傳回 "statue": "binary" 的訊息表示先接收二進位資料，再傳回 JSON 訊息包含 fcode 的所有 metadata
+
+注意：影像數量可能為 0 ~ n，當沒有圖片時將直接收到 JSON 訊息，如果超過一張時將會反覆收到 "statue": "binary" 訊息與 binary data
+
+> Send: `file fileinfo [路徑]`
+> 
+> Recv:
+> ```js
+> {"status": "binary", "mimetype": "image/png", "size": 100}
+> [binary data]
+> {"status": "binary", "mimetype": "image/png", "size": 101}
+> [binary data]
+> {"status": "ok", "file_metadata1": "value1", "file_metadata2": "value2", ...}
+> ```
+
+##### 取得檔案MD5 `file md5`
+
+> Send: `file md5 [路徑]`
+> 
+> Recv:
+> ```js
+> {"status": "ok", "cmd": "md5", "md5": "...hash...", "file": "[路徑]"}
+> ```
+
+##### 上傳檔案 `upload`
+
+* [mimetype] 為檔案類型，如果[target]有值時副檔名必須一致
+* [filesize] 為檔案大小 (位元組)
+* [target] 為上傳路徑，可省略或為 '#' (與省略同意)
+
+> Send: `upload text/gcode 123 SD/mygcode.gcode`
 > 
 > Recv:
 > * `{"status": "continue"}` 可開始上傳檔案
@@ -77,63 +126,168 @@
 >
 > 在上傳過程中如收到 `error XXX` 表示系統發生錯誤上傳被終止，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)。
 > 
-> * 上傳完成後收到 一般工作完成訊息
-
-###### `cpfile`
-
-* 複製檔案
-
-> Send: `cpfile [source] [target]`
-> [target] 省略或為 # 字號時表示只上傳檔案到列印暫存空間 (使用 start 開始列印)
-> 範例: `upload text/gcode 123 SD/mygcode.gcode`
-> 
-> Recv: 一般工作完成訊息
-
-###### `mkdir`
-
-* 建立資料夾
-
-> Send: `mkdir [dirname]` [dirname] 為資料夾名稱
-> 範例: `mkdir SD/dir1`
-> 
-> Recv: 正常完成工作規格
-
-###### `rmdir`
-
-* 移除資料夾
-
-> Send: `rmdir [dirname]` [dirname] 為資料夾名稱
-> 範例: `rmdir SD/dir1`
-> 
-> Recv: 正常完成工作規格
+> {"status": "ok"}
 
 
-###### `start`
+#### 機器工作 `play`
 
-* 開始列印
+##### 選擇機器上的檔案執行列印 `play select`
 
-> Send: `start`
-> Recv: 正常完成工作規格
+> Send: `play select [FILE_NAME]`
+>
+> Recv: {"status": "ok", "task": "[FILE_NAME"}
 
-##### PlayTask
+##### 開始工作 `play start`
 
-###### `pause`
-###### `resume`
-###### `abort`
-###### `quit`
+當機器狀態為 IDLE 時機器狀態將轉為 INIT
 
-##### Maintain
+> Send: `play start`
+> Recv: {"status": "ok"}
 
-###### `home`
+##### 取得正在執行工作資訊 `play info`
 
-#### Javascript Example
+> Send: `play info`
+> Recv: 請參閱 file info
 
-```js
-ws = new WebSocket("ws://localhost:8080/ws/control/FFFFFFFFFFFFFFFFFFFFFFFFF");
-ws.onmessage = function(v) { console.log(v.data);}
-ws.onclose = function(v) { console.log("CONNECTION CLOSED, code=" + v.code +
-    "; reason=" + v.reason); }
+##### 取得工作狀態 `play report`
 
-// After recive connected...
-ws.send("ls")
-```
+> Send: `play report`
+>
+> Recv:
+> 基本欄位：
+> {"status": "ok", "cmd": "report", "st_id": 0, "st_label": "IDLE"}
+> 擴增欄位：
+> {"module": "EXTRUDER", "tt": [123.2], "rt": [21], "prog": 0.123}
+
+* module: 噴頭模組
+* tt: 擠出機目標溫度
+* rt: 擠出機實際溫度
+* prog: 進度 (form 0 to 1)
+
+##### 暫停工作 `play pause`
+
+當機器狀態為 STARTING/RUNNING 時機器狀態將轉為 PAUSED
+
+> Send: `play start`
+> Recv: {"status": "ok"}
+
+##### 繼續工作 `play resume`
+
+當機器狀態為 PAUSED 時機器狀態將轉為 RUNNING/STARTTING
+
+> Send: `play resume`
+> Recv: {"status": "ok"}
+
+##### 取消工作 `play abort`
+
+強制取消工作，當機器狀態不為 COMPLETED 時機器狀態將直接轉為 ABORTED (128)
+
+> Send: `play abort`
+> Recv: {"status": "ok"}
+
+##### 結束工作 `play quit`
+
+機器狀態將從 COMPLETED/ABORTED 轉變為 IDLE
+
+> Send: `play quit`
+> Recv: {"status": "ok"}
+
+#### 其他工作 `task`
+
+##### 機器維護 `task maintain`
+
+進入 MaintainTask 請參閱 MaintainTask 指令清單
+
+> Send: `task maintain`
+> Recv: {"status": "ok", "task": "maintain"}
+
+##### 3D掃描 `task scan`
+
+進入 ScanTask 請參閱 ScanTask 指令清單
+
+> Send: `task scan`
+> Recv: {"status": "ok", "task": "scan"}
+
+#### 機器設定 `config`
+
+設定項目與值
+
+* correction: "A" "H" "N"
+* head_error_level: (數字)
+* filament_detect: "Y" "N"
+
+##### 設定 `config set [key] [value]`
+
+> Recv: {"status": "ok", "cmd": "set", "key": "[key]"}
+
+##### 取得 `config get [key]`
+
+> Recv: {"status": "ok", "cmd": "set", "key": "[key]", "value": "[value]"}
+
+##### 刪除 `config def [key]`
+
+> Recv: {"status": "ok", "cmd": "set", "key": "[key]"}
+
+
+#### 其他
+
+##### 踢掉佔用機器連線 `kick`
+
+> Send: `kick`
+> Recv: {"status": "ok", "cmd": "kick"}
+
+##### 更新機器 `update_fw`
+
+> Send: `update_fw binary/flux-firmware 123`
+
+說明 欄位定義與回應與上傳檔案相同
+
+
+***
+
+### MaintainTask
+
+##### 回家 `home`
+
+> Send: `maintain home`
+> Recv: {"status": "ok"}
+
+##### `headinfo`
+
+> Send: `maintain headinfo`
+> Recv:
+> 基本訊息
+> {"status": "ok", "cmd": "headinfo", ...}
+> 擴充訊息
+> * module: 噴頭模組
+> * tt: 擠出機目標溫度
+> * rt: 擠出機實際溫度
+
+##### `zprobe`
+##### `calibrating`
+##### `load_filament`
+##### `unload_filament`
+
+##### `task quit`
+
+離開 Maintain Task
+
+> Send: `task quit`
+> Recv: {"status": "ok", "task": ""}
+
+***
+
+### ScanTask
+
+##### `backward`
+##### `forward`
+##### `oneshot`
+##### `scanimages`
+
+##### `task quit`
+
+離開 Scan Task
+
+> Send: `task quit`
+> Recv: {"status": "ok", "task": ""}
+
