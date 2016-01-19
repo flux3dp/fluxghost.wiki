@@ -41,7 +41,7 @@ pen holder api
 * 支援的參數:  
 > * [lift_height]: 提高時高度(會隨之調整雷射高度)，單位為mm  
 > * [draw_height]: 放下時高度(會隨之調整雷射高度)，單位為mm  
-> * [speed]：移動速度(水平)
+> * [speed]：移動速度(水平)  
 > * [one_way]: 單向
 * 接收回應訊息 `{"status": "ok"}`
 
