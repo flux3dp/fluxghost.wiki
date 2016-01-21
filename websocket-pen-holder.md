@@ -1,7 +1,7 @@
 pen holder api
 ###  Websocket API: pen holder
 
-* Location `ws://localhost:8000/ws/pen-draw-parser`
+* Location `ws://localhost:8000/ws/pen-svg-parser`
 
 將 svg 轉換成列印指令並傳回
 
