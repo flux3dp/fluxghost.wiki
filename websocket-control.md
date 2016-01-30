@@ -126,6 +126,9 @@
 > * `{"status": "continue"}` 可開始上傳檔案
 > * `error XXX` 錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
 >
+> 上傳過程中會持續收到上傳進度
+> * `{"status": "uploading", "sent": [size]}`
+>
 > 在上傳過程中如收到 `error XXX` 表示系統發生錯誤上傳被終止，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)。
 > 
 > {"status": "ok"}
@@ -281,6 +284,23 @@
 ##### `calibrating`
 ##### `load_filament`
 ##### `unload_filament`
+
+##### `update_hbfw` 更新噴頭韌體
+
+> Send: `update_hbfw binary 123`
+> Recv: {"status": "continue"}
+> Send: [binary]
+> Recv: {"status": "uploading", "sent": 1}
+> Send: [binary]
+> Recv: {"status": "uploading", "sent": 123}
+> Send: [binary]
+> Recv: {"status": "update_hbfw", "stage": "INIT"}
+> Recv: {"status": "update_hbfw", "stage": "INIT"}
+> Recv: {"status": "update_hbfw", "stage": "RTG"}
+> Recv: {"status": "update_hbfw", "stage": "WRITE", written: 1}
+> Recv: {"status": "update_hbfw", "stage": "WRITE", written: 123}
+> Recv: {"status": "ok"}
+
 
 ##### `task quit`
 
