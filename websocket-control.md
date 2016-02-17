@@ -288,17 +288,29 @@
 ##### `update_hbfw` 更新噴頭韌體
 
 > Send: `update_hbfw binary 123`
+>
 > Recv: {"status": "continue"}
+>
 > Send: [binary]
+>
 > Recv: {"status": "uploading", "sent": 1}
+>
 > Send: [binary]
+>
 > Recv: {"status": "uploading", "sent": 123}
+>
 > Send: [binary]
+>
 > Recv: {"status": "update_hbfw", "stage": "INIT"}
+>
 > Recv: {"status": "update_hbfw", "stage": "INIT"}
+>
 > Recv: {"status": "update_hbfw", "stage": "RTG"}
+>
 > Recv: {"status": "update_hbfw", "stage": "WRITE", written: 1}
+>
 > Recv: {"status": "update_hbfw", "stage": "WRITE", written: 123}
+>
 > Recv: {"status": "ok"}
 
 
