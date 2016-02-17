@@ -79,13 +79,23 @@
 > {"status": "ok", "cmd": "rmfile", "path": "[路徑]"}
 > ```
 
-##### 複製檔案 `file cpfile`
+##### 刪除檔案 `file rmfile`
 
-> Send: `file cpfile [從路徑] [到路徑]`
+> Send: `file rmfile [路徑]`
 > 
 > Recv:
 > ```js
-> {"status": "ok", "cmd": "cpfile", "source": "[從路徑]", "target": "[到路徑]"}
+> {"status": "ok", "cmd": "rmfile", "path": "[路徑]"}
+> ```
+
+##### 下載檔案 `file download`
+
+> Send: `file download [路徑]`
+> 
+> Recv:
+> ```js
+> {"status": "ok", "size": [file length]}
+> [binary data]
 > ```
 
 ##### 取得檔案內容 `file fileinfo`
