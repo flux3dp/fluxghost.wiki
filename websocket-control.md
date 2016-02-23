@@ -297,7 +297,7 @@
 
 ##### `update_hbfw` 更新噴頭韌體
 
-> Send: `update_hbfw binary 123`
+> Send: `maintain update_hbfw binary 123`
 >
 > Recv: {"status": "continue"}
 >
