@@ -295,9 +295,9 @@
 ##### `load_filament`
 ##### `unload_filament`
 
-##### `update_hbfw` 更新噴頭韌體
+##### `update_hbfw` 更新噴頭韌體 (需進 maintain mode)
 
-> Send: `maintain update_hbfw binary 123`
+> Send: `maintain update_hbfw binary/fireware 123`
 >
 > Recv: {"status": "continue"}
 >
