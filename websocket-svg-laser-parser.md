@@ -10,7 +10,9 @@
 `upload [name] [svg file length]`
 * 接收到來自 server 的 `{"status": "continue"}` 訊息後開始上傳 svg 的檔案內容，長度應為 [svg file length] bytes
 * 完成上傳後 server 會再傳送 `{"status": "ok"}`
-* 如果收到無法處理的svg，server回傳 `{"status": "error", "error": "fail to parse svg"}`
+* 如果收到的svg中含有無法處理的東西，server會回傳warning ex: `{"status": "warning", "message" : "TEXT_TAG"}`
+* 如果收到的svg中parse後，發現沒有可以雕刻的東西，server會回傳`{"status": "error", "error" : "EMPTY"}`
+* 如果收到無法處理的svg，server回傳 `{"status": "error", "error": "SVG_BROKEN"}`
 
 `get [name]`
 * 接收經過處理，含有剛好大小的viewbox、無填滿、僅具有黑色邊框的svg 檔案，收到來自 server 的 `{"status": "continue", "length" : [length], "width": [width], "height": [height]}` 訊息後開始上傳 svg 的檔案內容，長度應為 [length] bytes, 還有svg的寬與高  
