@@ -126,7 +126,7 @@
 
 ##### 上傳檔案 `upload`
 
-* [mimetype] 為檔案類型，如果[target]有值時副檔名必須一致
+* [mimetype] 為檔案類型，如果[target]有值時副檔名必須一致，如果上傳gcode會轉成fcode
 * [filesize] 為檔案大小 (位元組)
 * [target] 為上傳路徑，可省略或為 '#' (與省略同意)
 
