@@ -9,7 +9,8 @@
 // 檢測印表機是否可用 (注意: 當印表機已離線或序號錯誤時不會傳回任何訊息)
 {
     uuid: "RLFPAPI7E8KXG64KG5NOWWY3T"  // 檢測設備uuid
-    password: ""                         // 非必要，當設備有密碼時可利用此組密碼獲得存取權限
+    key: "=== USER RSA KEY in PEM format===", // 使用者的 Identify key 
+    password: ""                       // 非必要，當設備有密碼時可利用此組密碼獲得存取權限
 }
 ```
 
