@@ -9,7 +9,9 @@
 
 ##### 連線階段
 
-在 Stage 1 為 fluxghost 正在嘗試與印表機建立連線此時會收到下列幾種 JSON 訊息
+在連線建立後，用戶端送出一個完整的 websocket text message 內容為使用者的 RSA Private Key，送出後
+
+fluxghost 會開始嘗試與印表機建立連線，此時會收到下列訊息
 
 * ⇠ `{"status": "connecting"}`
   * 表示正在嘗試與印表機連線，此訊息會以 0.3~3 秒 頻率發送
