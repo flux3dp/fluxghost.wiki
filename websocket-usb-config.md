@@ -86,5 +86,5 @@
 
 * ➥ `get network`
 * ⇠ 
-  * Success: `{"status": "ok", "ssid": "[SSID]", "ip": "x.x.x.x"}`
+  * Success: `{"status": "ok", "ssid": "[SSID]", "ip": ["ip 1", "ip 2", ..., "ip N"]}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
