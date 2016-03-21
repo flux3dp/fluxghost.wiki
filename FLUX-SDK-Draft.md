@@ -1,14 +1,14 @@
 ### Usage
 To start controling your FLUX
 ```python
-from fluxclient import FLUX
+from fluxclient import Delta
 
 DEVICE_IP = "192.168.18.143"  # IP
 DEVICE_IP = "423131420006084567e886dcfb7cc77f"  # uuid
 
-KEY = FLUX.get_or_create_default_key()
+KEY = Delta.get_or_create_default_key()
 
-flux = FLUX(DEVICE_IP, KEY)
+flux = Delta(DEVICE_IP, KEY)
 
 flux.close()
 ```
@@ -31,14 +31,14 @@ flux.home()
 ```
 
 * moving by coordinate
-flux.move(X=None, Y=None, Z=None, extrude=None, speed=100, force=False, relative=False): move the tool head 
+flux.move(X=None, Y=None, Z=None, e0=None, e1=None, s=None, speed=100, force=False, relative=False): move the tool head 
 ```python
 # move to
 flux.move(10, 20, 30)
 >> flux.get_position()
 (10, 20, 30)
 
-flux.move(10, 20, 50, speed=800, extrude=30)
+flux.move(10, 20, 50, speed=800, e1=30)
 >> flux.get_position()
 (10, 20, 50)
 
@@ -84,6 +84,9 @@ flux.move_motor('E', 10, 200)
 # release or lock a motor
 flux.lock_motor('E')
 flux.releace_motor('E')
+
+flux.lock_motor('XYZ')
+flux.releace_motor('XYZ')
 ```
 
 #### other feature
@@ -146,22 +149,32 @@ s.write(1)
 #### control tool head
 * tool head basic
 controling official toolheads
-flux.headinfo()
+flux.get_headinfo(): get the basic information about tool head
+flux.get_headstatus(): get the current status of tool head
+both return dict with data in it
 
 ```python
 
 # No tool head connected
-flux.headinfo()
->> {"status": "ok", "module": "N/A", "cmd": "headinfo"}
+flux.get_headinfo()
+>> {"module": "N/A"}
+flux.get_headstatus()
+>> {}
 
 # print head
-flux.headinfo()
->> {"rt": [24.299999237060547], "version": "1.0.8", "module": "EXTRUDER", "tf": [0.0], "tt": [NaN], "status": "ok", "cmd": "headinfo", "id": "203236325346430100240001", "vendor": "FLUX .inc"}
+flux.get_headinfo()
+>> {"version": "1.0.8", "module": "EXTRUDER", "id": "203236325346430100240001", "vendor": "FLUX .inc"}
+flux.get_headstatus()
+>> {"real temp": [24.8], "target_fan": [0.0], "tt":[nan]}
+# {"rt": [24.299999237060547], "version": "1.0.8", "module": "EXTRUDER", "tf": [0.0], "tt": [NaN], "status": "ok", "cmd": "headinfo", "id": "203236325346430100240001", "vendor": "FLUX .inc"}
 
 # laser head
-flux.headinfo()
->> {"version": "1.0.3", "module": "LASER", "cmd": "headinfo", "status": "ok", "id": "203236325346430100260004", "vendor": "FLUX .inc"}
+flux.get_headinfo()
+>> {"version": "1.0.3", "module": "LASER", "id":"203236325346430100260004", "vendor": "FLUX .inc"}
 
+flux.get_headstatus()
+>> {}
+# {"version": "1.0.3", "module": "LASER", "cmd": "headinfo", "status": "ok", "id":"203236325346430100260004", "vendor": "FLUX .inc"}
 ```
 
 * print head
@@ -169,11 +182,15 @@ set the temperature
 ```python
 flux.set_temp(200)
 ```
+set the fan speed
+```python
+flux.set_fan(0.9) # 0.0~1.0
+```
 
 * laser head
 set the power
 ```python
-flux.set_power(255)  # 0 ~ 255
+flux.set_power(0.5)  # 0.0 ~ 1.0
 ```
 
 will raise HeadError if using a wrong tool head
