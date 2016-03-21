@@ -2,7 +2,10 @@
 To start controling your FLUX
 ```python
 from fluxclient import FLUX
-DEVICE_IP = "192.168.18.143"  # uuid
+
+DEVICE_IP = "192.168.18.143"  # IP
+DEVICE_IP = "423131420006084567e886dcfb7cc77f"  # uuid
+
 KEY = FLUX.get_or_create_default_key()
 
 flux = FLUX(DEVICE_IP, KEY)
@@ -27,8 +30,8 @@ flux.home()
 (0, 0, 280)
 ```
 
-* control by coordinate
-flux.move(X=None, Y=None, Z=None, speed=100, force=False, relative=False): move the tool head 
+* moving by coordinate
+flux.move(X=None, Y=None, Z=None, extrude=None, speed=100, force=False, relative=False): move the tool head 
 ```python
 # move to
 flux.move(10, 20, 30)
@@ -60,23 +63,36 @@ flux.move(0, 0, -10, relative=True)  # lower z for 10 mm
 ```
 
 * controlling motors  
-There are 3 motors in FLUX
-E(Extruding motor)
-S(Scanning plate motor)
-U(User expansion)
+There are 3 motors in FLUX  
+    * E(Extruding motor)  
+    * S(Scanning plate motor)  
+    * U(User expansion)  
 [image here]
 
+* flux.get_position_motor(motor)
 ```python
 # use 'E', 'S', 'U' to control different motor
 >> flux.get_position_motor('E')
 0
+```
 
+* flux.move_motor(motor, lengh, speed)
+```python
 # control motors just like using coordinate
-flux.move_motor('E', 10)
+flux.move_motor('E', 10, 200)
 
 # release or lock a motor
 flux.lock_motor('E')
 flux.releace_motor('E')
+```
+
+#### other feature
+
+* retrieve image from camera  
+flux.get_image() return a pillow Image object
+(Pillow: The friendly PIL fork: https://pillow.readthedocs.org/en/3.1.x/#)
+```python
+im = flux.get_image()
 ```
 
 * controlling red laser
@@ -127,7 +143,7 @@ s = flux.get_serial()
 s.write(1)
 
 ```
-
+#### control tool head
 * tool head basic
 controling official toolheads
 flux.headinfo()
@@ -135,22 +151,27 @@ flux.headinfo()
 ```python
 
 # No tool head connected
+flux.headinfo()
 >> {"status": "ok", "module": "N/A", "cmd": "headinfo"}
 
 # print head
+flux.headinfo()
 >> {"rt": [24.299999237060547], "version": "1.0.8", "module": "EXTRUDER", "tf": [0.0], "tt": [NaN], "status": "ok", "cmd": "headinfo", "id": "203236325346430100240001", "vendor": "FLUX .inc"}
 
 # laser head
+flux.headinfo()
 >> {"version": "1.0.3", "module": "LASER", "cmd": "headinfo", "status": "ok", "id": "203236325346430100260004", "vendor": "FLUX .inc"}
 
 ```
 
 * print head
+set the temperature
 ```python
 flux.set_temp(200)
 ```
 
 * laser head
+set the power
 ```python
 flux.set_power(255)  # 0 ~ 255
 ```
@@ -159,5 +180,4 @@ will raise HeadError if using a wrong tool head
 ```python
 RuntimeError('HeadError')
 ```
-
 
