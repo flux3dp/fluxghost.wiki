@@ -35,7 +35,7 @@ flux.move(10, 20, 30)
 >> flux.get_position()
 (10, 20, 30)
 
-flux.move(10, 20, 50, speed=800)
+flux.move(10, 20, 50, speed=800, extrude=30)
 >> flux.get_position()
 (10, 20, 50)
 
@@ -108,17 +108,56 @@ flux.turn_laser('R', False)  # turn off right laser
 | 9 | digital pin|
 | 10| 3.3V|
 
+use pin 2(TX), 3(RX) to communicate with your tool head  
 ```python
-flux.read()
+
+s = flux.get_serial()
+s.write('hello')
+s.readline()
 
 ```
 
-* tool head
+by default pin 5, 7, 9 is used as a motor(U)
+but you can enable single pin control
+
 ```python
-flux.headinfo()  # return just like `maintain` -> `headinfo`
+flux.disable_motor('U')
+
+s = flux.get_serial()
+s.write(1)
+
+```
+
+* tool head basic
+controling official toolheads
+flux.headinfo()
+
+```python
+
+# No tool head connected
+>> {"status": "ok", "module": "N/A", "cmd": "headinfo"}
+
+# print head
 >> {"rt": [24.299999237060547], "version": "1.0.8", "module": "EXTRUDER", "tf": [0.0], "tt": [NaN], "status": "ok", "cmd": "headinfo", "id": "203236325346430100240001", "vendor": "FLUX .inc"}
 
+# laser head
 >> {"version": "1.0.3", "module": "LASER", "cmd": "headinfo", "status": "ok", "id": "203236325346430100260004", "vendor": "FLUX .inc"}
 
->> {"status": "ok", "module": "N/A", "cmd": "headinfo"}
 ```
+
+* print head
+```python
+flux.set_temp(200)
+```
+
+* laser head
+```python
+flux.set_power(255)  # 0 ~ 255
+```
+
+will raise HeadError if using a wrong tool head
+```python
+RuntimeError('HeadError')
+```
+
+
