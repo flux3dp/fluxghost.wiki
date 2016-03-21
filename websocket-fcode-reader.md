@@ -54,7 +54,7 @@ parse fcode, 提供需要的資料
 `get_path`  
 [check here](https://github.com/flux3dp/fluxghost/wiki/websocket-slicing#%E5%8F%96%E5%BE%97-gcode-%E5%88%97%E5%8D%B0%E8%B7%AF%E5%BE%91)
 
-### 上傳圖片，改變fcode內涵preview圖
+### 上傳圖片，改變fcode內含preview圖
 `change_img [length]`  (圖片會被resize到640*640)
 
 ```
@@ -72,7 +72,7 @@ server回傳
 ```
 {"status": "complete", "length": [buffer length]}
 ```
-
+錯誤訊息
 ```
 {"status": "error", "error": "No fcode to send"}
 ```
