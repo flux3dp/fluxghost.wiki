@@ -35,3 +35,9 @@ discover 連接上後後端會在區域網路中搜尋印表機裝置
 ```
 
 * Note 1: 機器狀態碼參考 [Device Status ID](https://github.com/flux3dp/fluxghost/wiki/Device-Status-ID)
+
+#### 手動尋找裝置
+
+```
+{"cmd":"poke","ipaddr":"192.168.18.94"}
+```
