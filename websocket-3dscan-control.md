@@ -78,10 +78,17 @@ message will be one of this:
 
 ##### 掃描參數調整  
 `set_params [key] [value]`  
-key should be one of theese: 'MAXLaserRange', 'MINLaserRange', 'LaserRangeMergeDistance', 'LLaserAdjustment', 'RLaserAdjustment', 'MagnitudeThreshold'
+key should be one of theese: `'MAXLaserRange', 'MINLaserRange', 'LaserRangeMergeDistance', 'LLaserAdjustment', 'RLaserAdjustment', 'MagnitudeThreshold'`
+* 設定成功
+* ⇠ `{"status": "ok"}` 
+* 格式錯誤
+  * ⇠ `{"status": "error", "error": "[key] [value] format error"}` 
+* key錯誤
+  * ⇠ `{"status": "error", "error": "[wrong key] key not exist"}` 
+* value錯誤
+  * ⇠ `{"status": "error", "error": "[wrong value] value error"}` 
 
 ##### 做一次掃描
-
 * ➥ `scan`
 * ⇠ `{"status": “chunk", "left": [left points], “ right”: [right points]}`
   * [left points] 表示 左邊點雲數量
