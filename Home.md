@@ -4,8 +4,6 @@ Welcome to the fluxghost wiki!
 
 > #### Local API
 > 
-> * [file io](websocket-file) - Read and write file on disk
-> * [config](websocket-config) - Read and write config
 > * [bitmap laser parser](websocket-bitmap-laser-parser) - Convert bitmap to laser G-Code
 > * [svg laser parser](websocket-svg-laser-parser) - Convert svg to laster G-Code
 > * [3dscan-modeling](websocket-3dscan-modeling) - 3D Scan API
