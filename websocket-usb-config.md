@@ -10,7 +10,14 @@
 * ➥ `list`
 * ⇠ `{"status": "ok", "ports": ["PORT 1", "PORT 2" ... ]}`
 
+#### 設定連線用金鑰
+
+* ➥ `key -----BEGIN RSA PRIVATE KEY-----\n.......\n-----END RSA PRIVATE KEY-----`
+* ⇠ `{"status": "ok"}`
+
 #### 連線至印表機
+
+注意，如果未設定金鑰將會發生錯誤
 
 * ➥ `connect [PORT]`
 * ⇠ 
