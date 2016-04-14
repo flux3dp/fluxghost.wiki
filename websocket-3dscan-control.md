@@ -89,7 +89,8 @@ key should be one of theese: `'MAXLaserRange', 'MINLaserRange', 'LaserRangeMerge
   * ⇠ `{"status": "error", "error": "[wrong value] value error"}` 
 
 ##### 做一次掃描
-* ➥ `scan`
+* ➥ `scan [step]`  
+[step] is a optional parameter, specified which step it is for this `scan` command
 * ⇠ `{"status": “chunk", "left": [left points], “ right”: [right points]}`
   * [left points] 表示 左邊點雲數量
   * [right points] 表示 右邊點雲數量
