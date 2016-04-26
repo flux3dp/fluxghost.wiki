@@ -16,6 +16,8 @@
   * `scan_wifi`： 列出機器搜尋的到的ssid
   * `add_key`：將建立連線時用的rsa key加入認識的key之中，此後可用此key連線
   * `config_network`：對機器wifi進行設定  
+  * `set_name`：對機器名稱進行設定  
+  * `set_password`：對機器密碼進行設定  
 
 #### 設定連線用金鑰
 
@@ -34,6 +36,17 @@
   * Success: `{"status": "ok"}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
+#### 改變機器名稱
+
+* ➥ `set_name [new name]`
+* ⇠ 
+  * Success: `{"status": "ok"}`
+
+#### 改變機器密碼
+* ➥ `set_password [old password] [new password]`  
+* ⇠ 
+  * Success: `{"status": "ok"}`  
+  * Error: `{"status": "error", "error": "password changing fail"}`  
 
 #### 取得 Wifi 清單
 
@@ -74,3 +87,4 @@
 ##### AP 模式
 
 將 `"wifi_mode": "client"` 改為 `"wifi_mode": "host"`
+
