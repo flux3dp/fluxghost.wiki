@@ -7,7 +7,9 @@
 #### 換切片引擎
 `change_engine [which] [path]`
 * which: 可為 `slic3r` 或 `cura`
-* path: engine位置
+* path: engine位置, 可以為`default`
+
+`change_engine slic3r default` 就是換回預設切片
 
 server回傳
 ```
