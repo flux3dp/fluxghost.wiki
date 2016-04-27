@@ -4,6 +4,15 @@
 將使用者操作後的stl檔案們切片，回傳gcode
 
 通訊流程
+#### 換切片引擎
+`change_engine [which] [path]`
+* which: 可為 `slic3r` 或 `cura`
+* path: engine位置
+
+server回傳
+```
+{"status": "ok"}
+```
 
 #### 上傳stl檔案
 
