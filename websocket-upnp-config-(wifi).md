@@ -68,14 +68,14 @@
 
 ##### WEP 網路
 
-* ➥ `set network {"wifi_mode": "client", "ssid": "[SSID]", "security": "WEP", "wepkey": "[PASSWORD]", "method": "dhcp"}`
+* ➥ `config_network {"wifi_mode": "client", "ssid": "[SSID]", "security": "WEP", "wepkey": "[PASSWORD]", "method": "dhcp"}`
 * ⇠ 
   * Success: `{"status": "ok", "wifi": true}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 ##### WPA/WPA2 PSK 網路
 
-* ➥ `set network {"wifi_mode": "client", "ssid": "[SSID]", "security": "WPA-PSK"|"WPA2-PSK", "psk": "[PASSWORD]", "method": "dhcp"}`
+* ➥ `config_network {"wifi_mode": "client", "ssid": "[SSID]", "security": "WPA-PSK"|"WPA2-PSK", "psk": "[PASSWORD]", "method": "dhcp"}`
 * ⇠ 
   * Success: `{"status": "ok", "wifi": true}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
