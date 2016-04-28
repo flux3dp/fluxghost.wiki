@@ -1,13 +1,13 @@
 ###  Websocket API: upnp-config
 
-* Location `ws://localhost:8080/ws/upnp-config`
+* Location `ws://localhost:8080/ws/upnp-config/[uuid]`
 
 
 ### 連線流程
 
 1. 用`upload_key`(RSA key內文)或`upload_password`(機器)提供密碼資訊給後端
 
-2. 提供uuid，用`connect`與機器建立連線  
+2. 如果 rsa key 未曾 auth，會回傳 error 要求輸入密碼
   _注意兩點_
   * 如果rsa key內容正確，就算提供錯誤password或無提供密碼也能成功建立連線  
   * 就算提供正確password，還是要提供rsa key  
