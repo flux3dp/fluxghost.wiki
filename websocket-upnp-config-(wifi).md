@@ -31,7 +31,9 @@
 
 注意，如果未設定金鑰將會發生錯誤
 
-* ➥ `connect uuid [data]`
+* ➥ `connect uuid [data]`  
+`connect 46314b30002f6c86d2b02c73dead910b`  
+`connect 46314b30002f6c86d2b02c73dead910b {"ipaddr": "1.2.3.4"}`  
 * ⇠ 
   * Success: `{"status": "ok"}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
