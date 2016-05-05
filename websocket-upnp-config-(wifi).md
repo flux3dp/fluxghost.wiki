@@ -50,6 +50,14 @@
   * Success: `{"status": "ok"}`  
   * Error: `{"status": "error", "error": "password changing fail"}`  
 
+#### 把rsa key加入認證清單
+
+* ➥ `add_key ([label])`
+(label 為該key被使用者看到的名稱，可不給)
+
+* ⇠ 
+  * Success: `{"status": "ok"}`  
+
 #### 取得 Wifi 清單
 
 * ➥ `scan_wifi`
