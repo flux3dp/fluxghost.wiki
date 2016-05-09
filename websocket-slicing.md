@@ -190,7 +190,8 @@ Type 定義
   - 1: perimeter  
   - 2: support  
   - 3: move  
-  - 4: skirt
+  - 4: skirt  
+  - 5: inner wall  
 
 由於 line 是由兩個點定義出來的，此 line 的 type 將由結束點定義此 type  
 用以下的例子來說，第一層有一條線，[0,0,0] 到 [1,3,7]，此 type 為 2 (support)
