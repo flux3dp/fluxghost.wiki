@@ -9,11 +9,12 @@
 * which: 現在僅支援檢查`cura`
 * path: engine位置, 可以為`default`
 server回傳  
-success
+
+success:
 ```
 {"status": "ok"}
 ```
-fail
+fail:
 ```
 {"status": "error", "error":errcode, "info": [錯誤訊息]}
 ```
@@ -27,7 +28,9 @@ fail
 
 fatal:
 ```
-{"status": "fatal", "error":5, "info": [錯誤訊息]}
+`check_engine slic3r slic3r_path`)
+
+{"status": "fatal", "error":5, "info": "slic3r check not supported"}
 ```
 
 `change_engine [which] [path]`
