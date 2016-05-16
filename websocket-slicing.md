@@ -4,7 +4,32 @@
 將使用者操作後的stl檔案們切片，回傳gcode
 
 通訊流程
-#### 換切片引擎
+#### 引擎切換、檢查
+`check_engine [which] [path]`  
+* which: 現在僅支援檢查`cura`
+* path: engine位置, 可以為`default`
+server回傳
+success
+```
+{"status": "ok"}
+```
+fail
+```
+{"status": "error", "error":errcode, "info": [錯誤訊息]}
+```
+
+| errorcode | meaning |
+| ------------- |:-------------:|
+| 1 | error during checking |
+| 2 | cura version error   |
+| 3 | path is not cura |
+| 4 | path is not a exist file |
+
+fatal:
+```
+{"status": "fatal", "error":5, "info": [錯誤訊息]}
+```
+
 `change_engine [which] [path]`
 * which: 可為 `slic3r` 或 `cura`
 * path: engine位置, 可以為`default`
