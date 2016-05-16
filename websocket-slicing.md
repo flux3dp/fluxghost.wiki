@@ -8,7 +8,7 @@
 `check_engine [which] [path]`  
 * which: 現在僅支援檢查`cura`
 * path: engine位置, 可以為`default`
-server回傳
+server回傳  
 success
 ```
 {"status": "ok"}
