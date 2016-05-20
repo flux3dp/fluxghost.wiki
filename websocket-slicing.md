@@ -46,8 +46,8 @@ server回傳
 
 #### 上傳stl檔案
 
-`upload [name] [stl file length] ([file type])` 
-file type: 檔案格式，目前支持`obj`, `stl`，不給的話是stl  
+`upload [name] [stl file length] ([file type])`  
+* file type: 檔案格式，目前支持`obj`, `stl`，不給的話是stl  
 
 接收成功後回傳（以便繼續上傳）
 ```
