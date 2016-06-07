@@ -189,7 +189,7 @@ server 回傳```{"status": "ok"}```
 計算中會收到
 ```
 {
-    "status": "computing", 
+    "slice_status": "computing", 
     "message": "[message]", 
     "percentage": [計算百分比]
 }
@@ -198,7 +198,7 @@ server 回傳```{"status": "ok"}```
 計算完成則會收到
 ```
 {
-    "status": "complete", 
+    "slice_status": "complete", 
     "length": [length], 
     "time": [time], 
     "filament_length": [filament_length]
