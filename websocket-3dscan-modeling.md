@@ -83,3 +83,23 @@
 > server 回傳 `{"status": "continue", "length":"[length]"}` 其中 [length] 表示為 stl 檔案長度
 >
 > server 以 binary 傳送 stl 資料，傳送完成後以 text 傳送 `{"status": "ok"}`
+
+
+* `export_threading [name] [file format]`: 輸出點雲 name 成檔案(背景)
+
+> 支援的 file format="stl", "pcd"
+
+> server 回傳 `{"status": "continue", "collect_name":"[collect_name]"}` 其中 [collect_name] 表示為之後收回binary用的key
+
+* `export_collect [collect_name]`: 回收之前想要export的 binary
+
+還在運算的話  
+> server 回傳 `{"status": "computing"}`、`{"status": "ok"}`
+
+算完的話  
+> server 回傳 `{"status": "continue", "length":"[length]"}` 其中 [length] 表示為 stl 檔案長度
+>
+> server 以 binary 傳送 stl 資料，傳送完成後以 text 傳送 `{"status": "ok"}`
+
+key error
+> server 回傳 `{"status": "error", "error": "key error"}`
