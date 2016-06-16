@@ -95,10 +95,11 @@
 
 還在運算的話  
 > server 回傳 `{"status": "computing"}`
+此時需主動再呼叫 `export_collect [collect_name]`
 
-算完的話  
+如果完成的話  
 > server 回傳 `{"status": "continue", "length":"[length]"}` 其中 [length] 表示為 stl 檔案長度  
-> server 以 binary 傳送 stl 資料  
+> server 主動以  binary 傳送 stl 資料  
 > 結束後回傳 `{"status": "ok"}`  
 
 key error  
