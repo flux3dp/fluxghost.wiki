@@ -97,9 +97,9 @@
 > server 回傳 `{"status": "computing"}`
 
 算完的話  
-> server 回傳 `{"status": "continue", "length":"[length]"}` 其中 [length] 表示為 stl 檔案長度
->
-> server 以 binary 傳送 stl 資料，
-> `{"status": "ok"}`
-key error
+> server 回傳 `{"status": "continue", "length":"[length]"}` 其中 [length] 表示為 stl 檔案長度  
+> server 以 binary 傳送 stl 資料  
+> 結束後回傳 `{"status": "ok"}`  
+
+key error  
 > server 回傳 `{"status": "error", "error": "key error"}`
