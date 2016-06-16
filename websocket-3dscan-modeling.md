@@ -89,19 +89,17 @@
 
 > 支援的 file format="stl", "pcd"
 
-> server 回傳 `{"status": "continue", "collect_name":"[collect_name]"}` 其中 [collect_name] 表示為之後收回binary用的key
+> server 回傳 `{"status": "ok", "collect_name":"[collect_name]"}` 其中 [collect_name] 表示為之後收回binary用的key
 
 * `export_collect [collect_name]`: 回收之前想要export的 binary
 
 還在運算的話  
-> server 回傳 `{"export_status": "computing"}`
+> server 回傳 `{"status": "computing"}`
 
 算完的話  
-> server 回傳 `{"export_status": "continue", "length":"[length]"}` 其中 [length] 表示為 stl 檔案長度
+> server 回傳 `{"status": "continue", "length":"[length]"}` 其中 [length] 表示為 stl 檔案長度
 >
 > server 以 binary 傳送 stl 資料，
-
+> `{"status": "ok"}`
 key error
-> server 回傳 `{"export_status": "error", "error": "key error"}`
-
-以上三者傳送完成後 都會以 text 傳送 `{"status": "ok"}`
+> server 回傳 `{"status": "error", "error": "key error"}`
