@@ -73,7 +73,8 @@ ex: `{"status": "warning", "message" : "TEXT_TAG"}`
 > ```js
 {
     status: 'complete',
-    length: 12345
+    length: 12345,
+    time: [time is sec]
 }
 ```
 > * length 為 g-code 總 bytes 數
