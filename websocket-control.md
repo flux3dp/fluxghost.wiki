@@ -23,17 +23,38 @@ fluxghost 會開始嘗試與印表機建立連線，此時會收到下列訊息
 
 在 Stage 2 為命令介面，所有 front 端送出之請求皆有相對應之回應內容
 
-### 常用回覆訊息格式
+### 制式訊息回覆格式
 
-> 一般工作完成訊息
->
-> * `{"status": "ok"}` 成功
-> * `error XXX` 錯誤，其中 XXX 參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
+#### 指令完成訊息
 
-> 二進位檔案訊息
->
-> 當機器傳回二進位資料時會先接收到 `{"status": "binary", "metatype": "[metatype]", "size": [filesize]}`
+所有的指令以 status=ok 或 status=error 為結束，如果 status 為其他內容請參考指令處理訊息
+
+> * `{"status": "ok", ... }` 成功、 `...` 內容為執行結果附帶內容
+> * `{"status": "error", "error": "MASTER_ERROR", "symbol": ["MASTER_ERROR", "SLAVE_ERROR"], "pyerr": "<DEBUG INFORMATION>"}`
+
+> 錯誤內容請參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
+
+#### 指令處理訊息
+
+##### 準備傳送二進位內容
+
+* status=binary
+
+> RECV `{"status": "binary", "metatype": "[metatype]", "size": [filesize]}`
 > 然後接收到符合 size 長度的二進位 binary 訊息
+
+##### 可以傳送二進位內容
+
+* status=continue
+
+> RECV `{"status": "continue"}` 當狀態為 continue 時開始傳送二進位資料
+> 上傳中 Server 端定時傳送進度訊息 status=uploading
+> * `{"status": "uploading", "sent": [size], "amount": [amount]}`
+> 注意： amount 欄位是為了對應上傳 g-code 時會自動由 server 端轉檔後上傳至裝置。由於轉檔後檔案大小會發生變化，amount 欄位專指處理後實際上傳至裝置的大小，此欄位為非必要欄位。
+
+##### 除錯訊息
+
+* status=debug
 
 ### 工作環境
 
