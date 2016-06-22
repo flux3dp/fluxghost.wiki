@@ -172,15 +172,12 @@ fluxghost 會開始嘗試與印表機建立連線，此時會收到下列訊息
 ##### 選擇機器上的檔案執行列印 `play select`
 
 > Send: `play select [FILE_NAME]`
->
-> Recv: {"status": "ok", "task": "[FILE_NAME"}
 
 ##### 開始工作 `play start`
 
 當機器狀態為 IDLE 時機器狀態將轉為 INIT
 
 > Send: `play start`
-> Recv: {"status": "ok"}
 
 ##### 取得正在執行工作資訊 `play info`
 
