@@ -156,7 +156,7 @@ fluxghost 會開始嘗試與印表機建立連線，此時會收到下列訊息
 
 1. Command `play info`
 2. Operating
-  * `stage` ["playinfo"]
+  * `stage` ["PLAYINFO"]
   * `metadata` 正在列印的 f-code 的所有 metadata 資料
 
 <div style="color: red;">注意此處舊規格為</div>
@@ -267,7 +267,7 @@ fluxghost 會開始嘗試與印表機建立連線，此時會收到下列訊息
 
 1. Command `home`
 2. Operating
-  * stage ["home"]
+  * stage ["HOME"]
 
 ##### 噴頭基本資料
 
@@ -312,7 +312,7 @@ fluxghost 會開始嘗試與印表機建立連線，此時會收到下列訊息
   * `stage` ["HEATING"]
   * `temperature` Temperature of heater right now
 3. Operating
-  * `stage` ["LOADING"] or ["WAITING"] If filament detect is enabled and filament is not detected, waitting will get, otherwise always get loading
+  * `stage` ["FILAMENT", "LOADING"] or ["FILAMENT", "WAITING"] If filament detect is enabled and filament is not detected, waitting will get, otherwise always get loading
 
 ##### 退料
 
@@ -322,7 +322,7 @@ fluxghost 會開始嘗試與印表機建立連線，此時會收到下列訊息
   * `stage` ["HEATING"]
   * `temperature` Temperature of heater right now
 3. Operating
-  * `stage` ["UNLOADING"] Note: This stage maybe ignored
+  * `stage` ["FILAMENT", "UNLOADING"] Note: This stage maybe ignored
 
 ##### 更新噴頭韌體
 
@@ -330,11 +330,11 @@ fluxghost 會開始嘗試與印表機建立連線，此時會收到下列訊息
 2. Uploading binary
   * File contents which size match with `[filesize]`
 3. Operating
-  * `stage` ["INIT"]
+  * `stage` ["UPDATE_THFW", "INIT"]
 4. Operating
-  * `stage` ["RTG"]
+  * `stage` ["UPDATE_THFW", "RTG"]
 5. Operating
-  * `stage` ["WRITE"]
+  * `stage` ["UPDATE_THFW", "WRITE"]
   * `written`: Number of bytes writeen
 
 <div style="color: red;">注意此處舊規格為</div>
