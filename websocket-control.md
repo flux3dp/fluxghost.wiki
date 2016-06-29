@@ -5,33 +5,47 @@
 連線到指定序號的印表機，請將 `[serial]` 替換為印表機序號
 建立 WebSocket 連線後連線狀態會進入 Stage 1 狀態
 
-### 連現階段
+### 連線階段
 
-#### Stage 1
+#### Stage 1: Exchange RSA Key and connecting
 
-在連線建立後，用戶端送出一個完整的 websocket text message 內容為使用者的 RSA Private Key，送出後
+After websocket connected, send your `RSA private key (PEM format)` to server.
 
-fluxghost 會開始嘗試與印表機建立連線，此時會收到下列訊息
+Then server side will response connecting status period.
 
-`'{"status": "connecting", "stage": "discover"}'`
+Connecting status message contains:
 
-當 status 為
-* `connecting`: 表示正在嘗試與印表機連線，此訊息會以 0.3~3 秒 頻率發送
-* `connected`: 已連線到印表機，進入 Stage 2 通訊規格
-* `error`: 連線發生錯誤，參考 error 欄位 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)，此訊息傳送後連線將直接被切斷。
+* status: "connecting"|"connected"|"error"
+* stage: "discover"|"connecting"
 
-#### Stage 2
+When status is
+* `connecting`: Server side is tring connecting.
+* `connected`: Connected, go to stage 2.
+* `error`: Connecting error, please check `error` attribute for details. Websocket will disconnect ditrctly.
+[錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
 
-在 Stage 2 為命令介面，所有 front 端送出之請求皆有相對應之回應內容
+#### Stage 2: Manage Device
 
-### 制式訊息回覆格式
+At stage 2, all command is send via text and response will always be a JSON string. Please ignore and log all invailed JSON string.
 
-#### 指令完成訊息
+Here is some example of protocol
+
+##### Command and response
+
+Each command will get a response status="ok" or status="error".
 
 所有的指令以 status=ok 或 status=error 為結束，如果 status 為其他內容請參考指令處理訊息
 
 * RECV `{"status": "ok", ... }` 成功、 `...` 內容為執行結果附帶內容
 * RECV `{"status": "error", "error": "MASTER_ERROR", "symbol": ["MASTER_ERROR", "SLAVE_ERROR"], "pyerr": "<DEBUG INFORMATION>"}`
+
+* Example
+
+> SEND `file ls /SD/folder1`
+> RECV `{status: "ok", path: "/SD/folder1", files: [], directories: []}`
+
+> SEND `file ls /SD/you_can_not_see_me`
+> RECV `{status: "error", error: "NOT_EXIST", "symbol": ["NOT_EXIST"]}`
 
 錯誤內容請參考 [錯誤代碼表](https://github.com/flux3dp/fluxmonitor/wiki/ERROR-CODE)
 
