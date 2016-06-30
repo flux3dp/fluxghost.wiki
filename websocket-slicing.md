@@ -310,3 +310,20 @@ support parameter:
     "error": "[error message]"
 }
 ```
+
+#### Errorcode
+| errorcode | meaning |
+| ------------- |:-------------:|
+| 1 | error during checking |
+| 2 | cura version error   |
+| 3 | path is not cura |
+| 4 | path is not a exist file |
+| 5 | [error during slicing] |
+| 6 | gcode area too big |
+| 7 | [settings error] |
+| 8 | No result to send (get_result) |
+| 9 | No path data to send(get_path) |
+| 10 | [name] not upload yet |
+| 11 | [wrong engine name](change_engine) |
+| 12 | empty file |
+| 13 | [name] not exist(duplicate) |
