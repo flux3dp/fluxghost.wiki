@@ -312,18 +312,18 @@ support parameter:
 ```
 
 #### Errorcode
-| errorcode | meaning |
-| ------------- |:-------------:|
-| 1 | error during checking |
-| 2 | cura version error   |
-| 3 | path is not cura |
-| 4 | path is not a exist file |
-| 5 | [error during slicing] |
-| 6 | gcode area too big |
-| 7 | [settings error] |
-| 8 | No result to send (get_result) |
-| 9 | No path data to send(get_path) |
-| 10 | [name] not upload yet |
-| 11 | wrong engine name:[name], should be "cura" or "slic3r"(change_engine) |
-| 12 | empty file |
-| 13 | [name] not exist(duplicate) |
+| errorcode | meaning | from which api |
+| ------------- |:-------------:|:-------------:|
+| 1 | error during checking | change_engine |
+| 2 | cura version error   | change_engine |
+| 3 | path is not cura | change_engine |
+| 4 | path is not a exist file | change_engine |
+| 5 | [error during slicing] | report_slicing |
+| 6 | gcode area too big | report_slicing |
+| 7 | [settings error] | advanced_setting |
+| 8 | No result to send | get_result |
+| 9 | No path data to send | get_path |
+| 10 | [name] not upload yet | delete |
+| 11 | wrong engine name:[name], should be "cura" or "slic3r" | change_engine |
+| 12 | empty file | upload |
+| 13 | [name] not exist | duplicate |
