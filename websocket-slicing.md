@@ -324,6 +324,6 @@ support parameter:
 | 8 | No result to send (get_result) |
 | 9 | No path data to send(get_path) |
 | 10 | [name] not upload yet |
-| 11 | [wrong engine name](change_engine) |
+| 11 | wrong engine name:[name], should be "cura" or "slic3r"(change_engine) |
 | 12 | empty file |
 | 13 | [name] not exist(duplicate) |
