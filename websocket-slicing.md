@@ -330,3 +330,4 @@ support parameter:
 | 11 | wrong engine name:[name], should be "cura" or "slic3r" | change_engine |
 | 12 | empty file | upload |
 | 13 | [name] not exist | duplicate |
+| 14 | [name] not upload yet | set | 
