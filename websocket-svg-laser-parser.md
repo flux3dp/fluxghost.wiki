@@ -1,4 +1,4 @@
-###  Websocket API: laser parser svg
+###  Websocket API: svg-laser-parser
 
 * Location `ws://localhost:8000/ws/svg-laser-parser`
 
