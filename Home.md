@@ -4,17 +4,17 @@ Welcome to the fluxghost wiki!
 
 > #### Local API
 > 
-> * [bitmap laser parser](websocket-bitmap-laser-parser) - Convert bitmap to laser G-Code
-> * [svg laser parser](websocket-svg-laser-parser) - Convert svg to laster G-Code
-> * [3dscan-modeling](websocket-3dscan-modeling) - 3D Scan API
-> * [slicing](websocket-slicing) - slicing 
-> * [pen holder](websocket-pen-holder) - pen holder 
-> * [fcode reader](websocket-fcode-reader) - fcode reader
+> * [bitmap-laser-parser](websocket-bitmap-laser-parser) - Convert bitmap to laser engraving G-Code
+> * [svg-laser-parser](websocket-svg-laser-parser) - Convert svg to laser engraving G-Code
+> * [3dscan-modeling](websocket-3dscan-modeling) - 3D Scanning API
+> * [slicing](websocket-slicing) - 3D Slicing API for FDM
+> * [pen-holder](websocket-pen-holder) - Pen holder controling
+> * [fcode-reader](websocket-fcode-reader) - FCode Reader and Converter
 > 
 > #### Printer Operation
 > 
-> * [discover](websocket-discover) - Find printers (from LAN, cloud and USB)
+> * [discover](websocket-discover) - Find devices (from LAN, cloud and USB)
 > * [touch](websocket-touch) - Test if printer is available
-> * [control](websocket-control) - General printer control
-> * [3dscan-control](websocket-3dscan-control) - 3D Scan control
-> * [usb-config](websocket-usb-config) - Config device via USB
+> * [control](websocket-control) - General device control
+> * [3dscan-control](websocket-3dscan-control) - 3D Scanning Task Control
+> * [usb-config](websocket-usb-config) - Configuring device via USB
