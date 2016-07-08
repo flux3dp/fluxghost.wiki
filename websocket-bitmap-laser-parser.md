@@ -1,4 +1,4 @@
-###  Websocket API: laser parser
+###  Websocket API: bitmap-laser-parser
 
 * Location `ws://localhost:8000/ws/bitmap-laser-parser`
 
