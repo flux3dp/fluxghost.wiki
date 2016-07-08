@@ -1,4 +1,4 @@
-FLUXGhost bridges the communication between FLUXClient (Python) and FLUX Studio (Javascript).
+FLUXGhost bridges the communication between FLUXClient ( Python ) and FLUX Studio ( Javascript ).
 
 ### WebSocket Protocols
 
