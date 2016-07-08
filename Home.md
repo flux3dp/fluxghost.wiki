@@ -2,6 +2,14 @@ Welcome to the fluxghost wiki!
 
 ### WebSocket Protocols
 
+> #### Device control API
+> 
+> * [discover](websocket-discover) - Find devices (from LAN, cloud and USB)
+> * [touch](websocket-touch) - Test if printer is available
+> * [control](websocket-control) - General device control
+> * [3dscan-control](websocket-3dscan-control) - 3D Scanning Task Control
+> * [usb-config](websocket-usb-config) - Configuring device via USB
+
 > #### Local API
 > 
 > * [bitmap-laser-parser](websocket-bitmap-laser-parser) - Convert bitmap to laser engraving G-Code
@@ -10,11 +18,3 @@ Welcome to the fluxghost wiki!
 > * [slicing](websocket-slicing) - 3D Slicing API for FDM
 > * [pen-holder](websocket-pen-holder) - Pen holder controling
 > * [fcode-reader](websocket-fcode-reader) - FCode Reader and Converter
-> 
-> #### Printer Operation
-> 
-> * [discover](websocket-discover) - Find devices (from LAN, cloud and USB)
-> * [touch](websocket-touch) - Test if printer is available
-> * [control](websocket-control) - General device control
-> * [3dscan-control](websocket-3dscan-control) - 3D Scanning Task Control
-> * [usb-config](websocket-usb-config) - Configuring device via USB
