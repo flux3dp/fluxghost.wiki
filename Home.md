@@ -1,4 +1,4 @@
-Welcome to the fluxghost wiki!
+FLUXGhost bridges the communication between FLUXClient (Python) and FLUX Studio (Javascript).
 
 ### WebSocket Protocols
 
