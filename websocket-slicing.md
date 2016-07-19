@@ -331,5 +331,5 @@ support parameter:
 | 12 | empty file | upload |
 | 13 | [name] not exist | duplicate |
 | 14 | [name] not upload yet | set | 
-| 15 | File Broken | upload | 
+| 15 | File Broken / Parsing file fail | upload | 
 | 16 | [Invalid slicing name] | begin_slicing | 
