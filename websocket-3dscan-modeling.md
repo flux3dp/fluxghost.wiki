@@ -17,6 +17,13 @@
 >
 > 備註: [point count R] 為選擇性
 
+* `subset [name] [out name] [parameter]`: 建立subset  
+> 可視為 dump後 取出所需點雲子集 然後upload進 [out name]
+> * `[name]` 母點雲名稱  
+> * `[out name]` 新點雲名稱
+> * `[parameter]` 可為 'left', 'right', 'both' 
+
+
 * `set_params [key] [value]` :調整掃描參數  
 目前支援：'NeighborhoodDistance', 'CloseBottom', 'CloseTop', 'SegmentationDistance', 'NoiseNeighbors'
 
