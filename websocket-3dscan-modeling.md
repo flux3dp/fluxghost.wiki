@@ -22,6 +22,10 @@
 > * `[name]` 母點雲名稱  
 > * `[out name]` 新點雲名稱
 > * `[parameter]` 可為 'left', 'right', 'both' 
+> 完成後 server 會再傳送 `{"status": "ok"}`  
+> 失敗：  
+> * mode error:[mode], should be 'left', 'right' or ‘both’  
+> * name error: [name_in] not upload yet  
 
 
 * `set_params [key] [value]` :調整掃描參數  
