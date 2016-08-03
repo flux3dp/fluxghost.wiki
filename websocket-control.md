@@ -193,6 +193,12 @@ Each command will get a response status="ok" or status="error".
     * `rt`: A list of heater real temperature
     * `prog`: Task progress from 0.0 to 1.0
 
+##### 等待機器至工作狀態 `wait_status`
+
+說明：`[status]` 可以是數字 st_id 或是下列字串: "idle", "running", "paused", "completed", "aborted"
+
+1. Command `wait_status [status]`
+
 ##### 暫停工作
 
 1. Command `play pause`
