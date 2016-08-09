@@ -183,15 +183,43 @@ Each command will get a response status="ok" or status="error".
 ##### 取得工作狀態 `play report`
 
 1. Command `play report`
-2. Return Params
-  * `cmd`: Always be `report`
-  * `st_id`: Device status id (int)
-  * `st_label`: Device status label (string)
-  * Other posiable fields (dynamic from toolhead)
-    * `module`: Toolhead module
-    * `tt`: A list of heater target temperature
-    * `rt`: A list of heater real temperature
-    * `prog`: Task progress from 0.0 to 1.0
+2. Return Parameter
+  * `cmd`: Always be `play report`
+  * `status`: status of the device, mainly `ok`
+  * `st_id`: Device status id (int, please use this as device main status)
+  * `st_label`: Device status label (string, not for actual status dicision making)
+  * `error`: array of strings, main error, sub error, error code respectively
+  * `module`: Toolhead module
+  * `tt`: A list of heater target temperature
+  * `rt`: A list of heater real temperature
+  * `prog`: Task progress from 0.0 to 1.0
+##### Example
+
+```
+{
+    "status": "ok",
+    "cmd": "play report",
+    "device_status": {
+        "error": [
+            "HEAD_ERROR",
+            "HEAD_OFFLINE"
+        ],
+        "st_id": 48,
+        "pos": {
+            "X": NaN,
+            "Y": NaN,
+            "Z": NaN
+        },
+        "prog": 0.0,
+        "traveled": 0.0,
+        "module": "N/A",
+        "st_label": "WAITING_HEAD"
+    }
+}
+```
+###### Note
+1. if status is not ok for 3 consecutive time, need to alert user to submit bug report and restart the machine
+2. when st_id = 36, 48, 128, if error array contains error, it needs to be display accordingly. Otherwise there's no need to alert user
 
 ##### 等待機器至工作狀態 `wait_status`
 
