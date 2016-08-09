@@ -193,6 +193,7 @@ Each command will get a response status="ok" or status="error".
   * `tt`: A list of heater target temperature
   * `rt`: A list of heater real temperature
   * `prog`: Task progress from 0.0 to 1.0
+
 ##### Example
 
 ```
