@@ -218,9 +218,6 @@ Each command will get a response status="ok" or status="error".
     }
 }
 ```
-###### Note
-1. if status is not ok for 3 consecutive time, need to alert user to submit bug report and restart the machine
-2. when st_id = 36, 48, 128, if error array contains error, it needs to be display accordingly. Otherwise there's no need to alert user
 
 ##### 等待機器至工作狀態 `wait_status`
 
