@@ -118,5 +118,18 @@
 * ➥ `get_wifi_ssid` (use this)
 * * ➥ `get network` (old version, for reference)
 * ⇠ 
+success:
+```
+// connecting
+{
+    "status": "ok",
+    "ssid": ""
+}
+// connected
+{
+    "status": "ok",
+    "ssid": "FLUX-2.4"
+}
+```
 * Success: `{"status": "ok", "ssid": "[SSID]", "ip": ["ip 1", "ip 2", ..., "ip N"]}` # ip 有可能是 ipv4 或 ipv6
 * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
