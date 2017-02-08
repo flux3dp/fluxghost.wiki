@@ -21,33 +21,33 @@
 
 * ➥ `connect [PORT]`
 * ⇠ 
-  * Success: `{"status": "ok", "serial": "XXX", "version": "[VER]", "name":
-    "[name]", "model": "[model]", "password": [true|false], "uuid": "[32碼hex字串]"}`
-  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+* Success: `{"status": "ok", "serial": "XXX", "version": "[VER]", "name":
+  "[name]", "model": "[model]", "password": [true|false], "uuid": "[32碼hex字串]"}`
+* Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 
 #### 建立 Auth
 
 * ➥ `auth` 或 `auth [password]`
 * ⇠ 
-  * Success: `{"status": "ok"}`
-  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+* Success: `{"status": "ok"}`
+* Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 #### 設定印表機基本資料名稱
 
 * ➥ `set_nickname 1234` (use this)
 * ➥ `set general {"name": "[printer name]"}` (old version, this is for reference)
 * ⇠ 
-  * Success: `{"status": "ok"}`
-  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+* Success: `{"status": "ok"}`
+* Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 
 #### 設定密碼
 
-* ➥ `set password [PASSWORD]`
+* ➥ `reset_password [PASSWORD]`
 * ⇠ 
-  * Success: `{"status": "ok", "password": true}`
-  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+* Success: `{"status": "ok", "password": true}`
+* Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 
 #### 取得 Wifi 清單
@@ -55,8 +55,8 @@
 * ➥ `scan_wifi_access_points` (use this)
 * ➥ `scan_wifi` (old version, this is for reference)
 * ⇠ 
-  * Success: `{"status": "ok", "wifi": [{security: 'WPA2-PSK’, ssid: 'FLUX-2.4’, rssi: [-100~0]}, … ]}`
-  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+* Success: `{"status": "ok", "wifi": [{security: 'WPA2-PSK’, ssid: 'FLUX-2.4’, rssi: [-100~0]}, … ]}`
+* Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 ```
 {
     "access_points": [
@@ -86,22 +86,22 @@
 
 * ➥ `set network {"wifi_mode": "client", "ssid": "[SSID]", "security": "", "method": "dhcp"}`
 * ⇠ 
-  * Success: `{"status": "ok", "wifi": true}`
-  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+* Success: `{"status": "ok", "wifi": true}`
+* Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 ##### WEP 網路
 
 * ➥ `set network {"wifi_mode": "client", "ssid": "[SSID]", "security": "WEP", "wepkey": "[PASSWORD]", "method": "dhcp"}`
 * ⇠ 
-  * Success: `{"status": "ok", "wifi": true}`
-  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+* Success: `{"status": "ok", "wifi": true}`
+* Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 ##### WPA/WPA2 PSK 網路
 
 * ➥ `set network {"wifi_mode": "client", "ssid": "[SSID]", "security": "WPA-PSK"|"WPA2-PSK", "psk": "[PASSWORD]", "method": "dhcp"}`
 * ⇠ 
-  * Success: `{"status": "ok", "wifi": true}`
-  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+* Success: `{"status": "ok", "wifi": true}`
+* Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
 
 ##### 使用者自行指定 IP 時在 dictionary 加入下列選項
 
@@ -115,7 +115,8 @@
 
 #### 取得無線網路狀態
 
-* ➥ `get network`
+* ➥ `get_wifi_ssid` (use this)
+* * ➥ `get network` (old version, for reference)
 * ⇠ 
-  * Success: `{"status": "ok", "ssid": "[SSID]", "ip": ["ip 1", "ip 2", ..., "ip N"]}` # ip 有可能是 ipv4 或 ipv6
-  * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+* Success: `{"status": "ok", "ssid": "[SSID]", "ip": ["ip 1", "ip 2", ..., "ip N"]}` # ip 有可能是 ipv4 或 ipv6
+* Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
