@@ -35,7 +35,8 @@
 
 #### 設定印表機基本資料名稱
 
-* ➥ `set general {"name": "[printer name]"}`
+* ➥ `set_nickname 1234` (use this)
+* ➥ `set general {"name": "[printer name]"}` (old version, this is for reference)
 * ⇠ 
   * Success: `{"status": "ok"}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
@@ -51,10 +52,33 @@
 
 #### 取得 Wifi 清單
 
-* ➥ `scan_wifi`
+* ➥ `scan_wifi_access_points` (use this)
+* ➥ `scan_wifi` (old version, this is for reference)
 * ⇠ 
   * Success: `{"status": "ok", "wifi": [{security: 'WPA2-PSK’, ssid: 'FLUX-2.4’, rssi: [-100~0]}, … ]}`
   * Error: `{"status": "error", "error": "[ERROR_SYMBOL]"}`
+```
+{
+    "access_points": [
+        {
+            "bssid": "6C:19:8F:F2:1D:0D",
+            "ssid": "FLUX-Software",
+            "security": "WPA2-PSK",
+            "encrypt": true,
+            "rssi": -66
+        },
+        {
+            "bssid": "EC:22:80:F9:6D:66",
+            "ssid": "FLUX_LAB",
+            "security": "WPA2-PSK",
+            "encrypt": true,
+            "rssi": -76
+        }
+    ],
+    "cmd": "scan",
+    "status": "ok"
+}
+```
 
 #### 設定無線網路
 
