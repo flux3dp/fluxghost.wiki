@@ -421,11 +421,25 @@ Each command will get a response status="ok" or status="error".
 
 `play toolhead operation`
 
+```
+{
+    "status": "ok",
+    "cmd": "play toolhead operation"
+}
+```
+
 
 
 ### End Operation
 
 `play toolhead standby`
+
+```
+{
+    "status": "ok",
+    "cmd": "play toolhead standby"
+}
+```
 
 
 
@@ -433,12 +447,39 @@ Each command will get a response status="ok" or status="error".
 
 `play load_filament 0`
 
+```
+{
+    "status": "ok",
+    "cmd": "play load_filament 0"
+}
+```
+
+
+
 `play press_button` when load filament is done
+
+```
+{
+    "status": "ok",
+    "cmd": "play press_button"
+}
+```
+
+
 
 
 
 ### Unload FIlament
 
 `play unload_filament 0` 
+
+```
+{
+    "status": "ok",
+    "cmd": "play unload_filament 0"
+}
+```
+
+
 
 
