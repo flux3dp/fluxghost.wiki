@@ -413,3 +413,32 @@ Each command will get a response status="ok" or status="error".
 > Send: `task quit`
 > Recv: {"status": "ok", "task": ""}
 
+# Changling filament during print pause
+
+
+
+### Start Operation
+
+`play toolhead operation`
+
+
+
+### End Operation
+
+`play toolhead standby`
+
+
+
+### Load Filament
+
+`play load_filament 0`
+
+`play press_button` when load filament is done
+
+
+
+### Unload FIlament
+
+`play unload_filament 0` 
+
+
